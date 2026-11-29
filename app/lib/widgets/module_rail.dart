@@ -113,7 +113,14 @@ class ModuleRail extends StatelessWidget {
                   left: 0,
                   top: 16,
                   bottom: 16,
-                  child: Container(width: 3, decoration: BoxDecoration(color: B.gold, borderRadius: BorderRadius.circular(2))),
+                  child: Container(
+                    width: 3,
+                    decoration: BoxDecoration(
+                      gradient: B.metal,
+                      borderRadius: BorderRadius.circular(2),
+                      boxShadow: [BoxShadow(color: B.gold.withOpacity(.55), blurRadius: 8, spreadRadius: -1)],
+                    ),
+                  ),
                 ),
             ]),
           ),

@@ -38,6 +38,26 @@ class B {
   // Brass: the signature color (the intro's words). Main buttons, the logo dot, highlights.
   static const gold = Color(0xFFD9A84E);
   static const onGold = Color(0xFF1C1009); // text on brass
+
+  // Polished-metal finish: a brushed-brass gradient for buttons, badges, and anything that
+  // should catch the light. Same stops as the site's --metal token, so app and web match.
+  static const metal = LinearGradient(
+    begin: Alignment(-0.7, -1),
+    end: Alignment(0.7, 1),
+    colors: [
+      Color(0xFFF6E2A8),
+      Color(0xFFE3B45E),
+      Color(0xFFB9823A),
+      Color(0xFF8C6425),
+      Color(0xFFD9A84E),
+      Color(0xFFF3D896),
+    ],
+    stops: [0.0, 0.24, 0.48, 0.62, 0.82, 1.0],
+  );
+  static List<BoxShadow> get metalGlow => [
+        const BoxShadow(color: Color(0x66000000), blurRadius: 18, spreadRadius: -8, offset: Offset(0, 10)),
+        BoxShadow(color: gold.withOpacity(isDark ? 0.18 : 0.12), blurRadius: 22, spreadRadius: -10, offset: const Offset(0, 4)),
+      ];
   // brass for text and icons on the page: deeper on parchment so it stays readable
   static Color get goldInk => _c(0xFF94621C, 0xFFD9A84E);
   // The feature card on Home (tonight's call): oxblood leather in both modes.
@@ -114,11 +134,14 @@ class B {
       ? const [BoxShadow(color: Color(0x66000000), blurRadius: 16, spreadRadius: -8, offset: Offset(0, 6))]
       : const [BoxShadow(color: Color(0x142A1A0F), blurRadius: 12, spreadRadius: -6, offset: Offset(0, 4))];
 
+  // A hairline with a touch of brass in it, for a slightly jewelled edge instead of flat grey.
+  static Color get lineWarm => Color.lerp(line, gold, isDark ? 0.22 : 0.16)!;
+
   static BoxDecoration cardBox({Color? border}) => BoxDecoration(
         color: card.withOpacity(isDark ? 0.90 : 0.93), // the castle walls show faintly around the edges
         borderRadius: BorderRadius.circular(radius),
         boxShadow: shadow,
-        border: Border.all(color: border ?? line, width: border == null ? 0.8 : 1.5),
+        border: Border.all(color: border ?? lineWarm, width: border == null ? 0.8 : 1.5),
       );
 
   // Type: an elegant serif for display/headings (speakeasy menu feel), a crisp sans for everything else.
@@ -193,19 +216,31 @@ class B {
       iconTheme: IconThemeData(color: ink2),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: gold, // main buttons are brass with dark walnut text
+          backgroundColor: Colors.transparent, // painted by backgroundBuilder below
           foregroundColor: onGold,
+          shadowColor: Colors.transparent,
+          elevation: 0,
           minimumSize: const Size(0, 52),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(3)),
           textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, letterSpacing: 1.6),
+        ).copyWith(
+          // Brushed-brass finish instead of a flat gold fill — same look as the website's buttons.
+          backgroundBuilder: (context, states, child) => Container(
+            decoration: BoxDecoration(
+              gradient: metal,
+              borderRadius: BorderRadius.circular(3),
+              boxShadow: metalGlow,
+            ),
+            child: child,
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: ink,
           minimumSize: const Size(0, 52),
-          side: BorderSide(color: line, width: 1),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2)),
+          side: BorderSide(color: lineWarm, width: 1.2),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(3)),
           textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, letterSpacing: 1.2),
         ),
       ),
