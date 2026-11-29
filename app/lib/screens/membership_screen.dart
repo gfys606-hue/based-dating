@@ -227,34 +227,46 @@ class _PlanCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(highlight ? 15 : 16),
         decoration: highlight
-            ? B.cardBox().copyWith(border: Border.all(color: B.gold, width: 1.5))
+            ? BoxDecoration(
+                gradient: B.metal,
+                borderRadius: BorderRadius.circular(B.radius),
+                boxShadow: B.metalGlow,
+              )
             : B.cardBox(),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Expanded(child: Text(name, style: B.heading(24))),
-            Text(price, style: const TextStyle(fontWeight: FontWeight.w700)),
-          ]),
-          const SizedBox(height: 8),
-          for (final p in perks)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.check, size: 16, color: B.goldInk)),
-                const SizedBox(width: 8),
-                Expanded(child: Text(p, style: const TextStyle(height: 1.35))),
-              ]),
-            ),
-          const SizedBox(height: 10),
-          SizedBox(
-            width: double.infinity,
-            child: current || included || comingSoon
-                ? OutlinedButton(onPressed: null, child: Text(current ? 'YOUR PLAN' : included ? 'INCLUDED' : 'COMING SOON'))
-                : FilledButton(onPressed: busy ? null : onTap, child: Text('GET ${name.toUpperCase()}')),
-          ),
-        ]),
+        child: highlight ? _highlightInner(context) : _inner(context),
       );
+
+  Widget _highlightInner(BuildContext context) => Container(
+        padding: const EdgeInsets.all(15),
+        decoration: BoxDecoration(color: B.card, borderRadius: BorderRadius.circular(B.radius - 1)),
+        child: _inner(context),
+      );
+
+  Widget _inner(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(child: Text(name, style: B.heading(24))),
+          Text(price, style: const TextStyle(fontWeight: FontWeight.w700)),
+        ]),
+        const SizedBox(height: 8),
+        for (final p in perks)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.check, size: 16, color: B.goldInk)),
+              const SizedBox(width: 8),
+              Expanded(child: Text(p, style: const TextStyle(height: 1.35))),
+            ]),
+          ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: current || included || comingSoon
+              ? OutlinedButton(onPressed: null, child: Text(current ? 'YOUR PLAN' : included ? 'INCLUDED' : 'COMING SOON'))
+              : FilledButton(onPressed: busy ? null : onTap, child: Text('GET ${name.toUpperCase()}')),
+        ),
+      ]);
 }
 
 /// Premium: pick a city and how long.

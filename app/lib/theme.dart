@@ -45,18 +45,20 @@ class B {
     begin: Alignment(-0.7, -1),
     end: Alignment(0.7, 1),
     colors: [
+      Color(0xFFFFF3D2),
       Color(0xFFF6E2A8),
       Color(0xFFE3B45E),
       Color(0xFFB9823A),
-      Color(0xFF8C6425),
+      Color(0xFF7A5420),
       Color(0xFFD9A84E),
-      Color(0xFFF3D896),
+      Color(0xFFFFF3D2),
+      Color(0xFFC9933E),
     ],
-    stops: [0.0, 0.24, 0.48, 0.62, 0.82, 1.0],
+    stops: [0.0, 0.12, 0.28, 0.46, 0.58, 0.74, 0.88, 1.0],
   );
   static List<BoxShadow> get metalGlow => [
-        const BoxShadow(color: Color(0x66000000), blurRadius: 18, spreadRadius: -8, offset: Offset(0, 10)),
-        BoxShadow(color: gold.withOpacity(isDark ? 0.18 : 0.12), blurRadius: 22, spreadRadius: -10, offset: const Offset(0, 4)),
+        const BoxShadow(color: Color(0x73000000), blurRadius: 24, spreadRadius: -8, offset: Offset(0, 12)),
+        BoxShadow(color: gold.withOpacity(isDark ? 0.26 : 0.18), blurRadius: 28, spreadRadius: -8, offset: const Offset(0, 4)),
       ];
   // brass for text and icons on the page: deeper on parchment so it stays readable
   static Color get goldInk => _c(0xFF94621C, 0xFFD9A84E);

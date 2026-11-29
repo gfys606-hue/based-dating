@@ -127,17 +127,22 @@ class PillChip extends StatelessWidget {
         selected: selected,
         button: true,
         child: Material(
-          color: selected ? B.panel : B.card,
-          shape: StadiumBorder(side: BorderSide(color: selected ? B.panel : B.line, width: 1)),
-          child: InkWell(
-            customBorder: const StadiumBorder(),
-            onTap: onTap,
-            child: Container(
-              constraints: const BoxConstraints(minHeight: 40),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              alignment: Alignment.center,
-              child: Text(label,
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: selected ? Colors.white : B.ink)),
+          color: selected ? Colors.transparent : B.card,
+          shape: StadiumBorder(side: BorderSide(color: selected ? Colors.transparent : B.lineWarm, width: 1)),
+          child: Ink(
+            decoration: selected
+                ? ShapeDecoration(gradient: B.metal, shape: const StadiumBorder(), shadows: B.metalGlow)
+                : null,
+            child: InkWell(
+              customBorder: const StadiumBorder(),
+              onTap: onTap,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 40),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                alignment: Alignment.center,
+                child: Text(label,
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: selected ? B.onGold : B.ink)),
+              ),
             ),
           ),
         ),
@@ -163,7 +168,12 @@ class Segmented extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 alignment: Alignment.center,
                 decoration: i == index
-                    ? BoxDecoration(color: B.isDark ? B.panelRaised : B.card, borderRadius: BorderRadius.circular(2), boxShadow: B.shadow)
+                    ? BoxDecoration(
+                        color: B.isDark ? B.panelRaised : B.card,
+                        borderRadius: BorderRadius.circular(2),
+                        boxShadow: B.shadow,
+                        border: Border(top: BorderSide(color: B.gold.withOpacity(.55), width: 1.5)),
+                      )
                     : null,
                 child: Text(options[i],
                     style: TextStyle(
