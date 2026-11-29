@@ -146,6 +146,34 @@ class B {
         border: Border.all(color: border ?? lineWarm, width: border == null ? 0.8 : 1.5),
       );
 
+  /// An embossed "key cap" for the active tab on the nav bar / rail: a raised, lit-from-above
+  /// chip instead of a flat fill, so the bar reads as something with physical buttons on it.
+  static BoxDecoration raisedTab({double radius = 4}) => BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color.lerp(panelRaised, Colors.white, 0.08)!, panelRaised, Color.lerp(panelRaised, Colors.black, 0.3)!],
+          stops: const [0, 0.4, 1],
+        ),
+        borderRadius: BorderRadius.circular(radius),
+        border: Border(top: BorderSide(color: Colors.white.withOpacity(.1), width: 1)),
+        boxShadow: const [
+          BoxShadow(color: Color(0x4D000000), blurRadius: 8, offset: Offset(0, 3)),
+        ],
+      );
+
+  /// A sunken "socket" the tabs sit in — the counterpart to [raisedTab], so the bar itself
+  /// reads as carved-in rather than just a flat panel.
+  static BoxDecoration get sunkenBar => BoxDecoration(
+        color: panel,
+        borderRadius: BorderRadius.circular(6),
+        border: Border(top: BorderSide(color: Colors.black.withOpacity(.5), width: 1)),
+        boxShadow: [
+          const BoxShadow(color: Color(0x73000000), blurRadius: 30, spreadRadius: -10, offset: Offset(0, 12)),
+          BoxShadow(color: Colors.white.withOpacity(.05), blurRadius: 0, spreadRadius: 0, offset: const Offset(0, 1)),
+        ],
+      );
+
   // Type: an elegant serif for display/headings (speakeasy menu feel), a crisp sans for everything else.
   static TextStyle display(double size) =>
       GoogleFonts.cormorantGaramond(fontSize: size * 1.1, fontWeight: FontWeight.w700, color: ink, height: 1.0);
@@ -226,15 +254,37 @@ class B {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(3)),
           textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, letterSpacing: 1.6),
         ).copyWith(
-          // Brushed-brass finish instead of a flat gold fill — same look as the website's buttons.
-          backgroundBuilder: (context, states, child) => Container(
-            decoration: BoxDecoration(
-              gradient: metal,
-              borderRadius: BorderRadius.circular(3),
-              boxShadow: metalGlow,
-            ),
-            child: child,
-          ),
+          // Brushed-brass finish instead of a flat gold fill, with a real bevel (bright top
+          // edge, dark bottom edge) and a press-down move — a button that looks pushable.
+          backgroundBuilder: (context, states, child) {
+            final pressed = states.contains(WidgetState.pressed);
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 90),
+              curve: Curves.easeOut,
+              transform: Matrix4.translationValues(0, pressed ? 2 : 0, 0),
+              decoration: BoxDecoration(
+                gradient: metal,
+                borderRadius: BorderRadius.circular(3),
+                boxShadow: pressed
+                    ? [BoxShadow(color: Colors.black.withOpacity(.45), blurRadius: 6, offset: const Offset(0, 1))]
+                    : metalGlow,
+              ),
+              foregroundDecoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(3),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.white.withOpacity(pressed ? 0.08 : 0.38),
+                    Colors.transparent,
+                    Colors.black.withOpacity(pressed ? 0.3 : 0.16),
+                  ],
+                  stops: const [0, 0.5, 1],
+                ),
+              ),
+              child: child,
+            );
+          },
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -244,6 +294,15 @@ class B {
           side: BorderSide(color: lineWarm, width: 1.2),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(3)),
           textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, letterSpacing: 1.2),
+        ).copyWith(
+          // A faint top rim-light so the outline reads as a groove, not just a flat line.
+          backgroundBuilder: (context, states, child) => DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(3),
+              border: Border(top: BorderSide(color: Colors.white.withOpacity(isDark ? .06 : .5), width: 1)),
+            ),
+            child: child,
+          ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: accent)),

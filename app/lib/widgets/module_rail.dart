@@ -87,9 +87,10 @@ class ModuleRail extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(4),
           onTap: () => onTap(i),
-          child: Container(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
             height: 58,
-            decoration: on ? BoxDecoration(color: B.panelRaised, borderRadius: BorderRadius.circular(4)) : null,
+            decoration: on ? B.raisedTab() : null,
             child: Stack(alignment: Alignment.center, children: [
               if (m.brandMark)
                 // The logo itself, in its true metal color — it's the brand, not a status icon,

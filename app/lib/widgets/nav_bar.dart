@@ -25,11 +25,7 @@ class BasedNavBar extends StatelessWidget {
       child: Container(
         height: B.navHeight,
         padding: const EdgeInsets.symmetric(horizontal: 6),
-        decoration: BoxDecoration(
-          color: B.panel,
-          borderRadius: BorderRadius.circular(6),
-          boxShadow: [BoxShadow(color: const Color(0xFF0A0604).withOpacity(.45), blurRadius: 30, spreadRadius: -10, offset: const Offset(0, 12))],
-        ),
+        decoration: B.sunkenBar,
         child: Row(children: [
           for (var i = 0; i < _items.length; i++)
             Expanded(
@@ -40,11 +36,10 @@ class BasedNavBar extends StatelessWidget {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(4),
                   onTap: () => onTap(i),
-                  child: Container(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 150),
                     height: 56,
-                    decoration: i == index
-                        ? BoxDecoration(color: B.panelRaised, borderRadius: BorderRadius.circular(4))
-                        : null,
+                    decoration: i == index ? B.raisedTab() : null,
                     child: Stack(alignment: Alignment.center, children: [
                       Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                         Icon(i == index ? _items[i].$2 : _items[i].$1,
