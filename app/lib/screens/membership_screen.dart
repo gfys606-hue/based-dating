@@ -227,7 +227,7 @@ class _PlanCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(highlight ? 15 : 16),
+        padding: EdgeInsets.all(highlight ? 15 : 16),
         decoration: highlight
             ? BoxDecoration(
                 gradient: B.metal,
