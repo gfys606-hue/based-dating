@@ -10,9 +10,14 @@ The table lives in the same Supabase project as the rest of Based (`dzfnetcoyxjy
 
 ## 2. Set up X API access
 
-- Create an X developer app with user-context posting enabled.
-- Generate a user access token with write permission → this is `X_ACCESS_TOKEN`.
-- Check your app's access tier supports tweet lookup (`GET /2/tweets`) if you want engagement tracking to work — the free tier often doesn't.
+The agent uses OAuth 1.0a, not OAuth 2.0 — those tokens don't expire, which matters since this runs unattended on a schedule rather than with someone there to re-authorize it every couple hours.
+
+1. In the [X developer portal](https://developer.x.com), create a Project and an App (Free tier supports posting).
+2. In the App's **User authentication settings**, turn on OAuth 1.0a (or just set read/write permissions — enabling user auth with Read and Write is what matters here) and set permissions to **Read and write**.
+3. On the **Keys and tokens** tab:
+   - Copy **API Key and Secret** → `X_API_KEY`, `X_API_KEY_SECRET`
+   - Under **Access Token and Secret**, click Generate (or Regenerate, if permissions just changed) → `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET`
+4. Check your app's access tier supports tweet lookup (`GET /2/tweets`) if you want engagement tracking to work — the free tier often doesn't. Posting works regardless.
 
 ## 3. Add repository secrets
 
@@ -21,7 +26,10 @@ Repo → **Settings → Secrets and variables → Actions**.
 Secrets (sensitive — the app's `SUPABASE_ANON_KEY` already used elsewhere in this repo is NOT enough here; the agent needs the privileged service-role key):
 - `OPENAI_API_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY` — Supabase dashboard → Settings → API → service_role key
+- `X_API_KEY`
+- `X_API_KEY_SECRET`
 - `X_ACCESS_TOKEN`
+- `X_ACCESS_TOKEN_SECRET`
 
 Variables (optional — defaults are used if omitted):
 - `X_AGENT_MODEL` (default `gpt-5`)

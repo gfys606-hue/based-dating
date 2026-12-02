@@ -31,7 +31,10 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           SUPABASE_URL: https://dzfnetcoyxjyjtmorfgk.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_KEY_SECRET: ${{ secrets.X_API_KEY_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
           MODEL: ${{ vars.X_AGENT_MODEL }}
           AUTO_PUBLISH: ${{ vars.X_AGENT_AUTO_PUBLISH }}
           POSTS_PER_DAY: ${{ vars.X_AGENT_POSTS_PER_DAY }}

@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { config } from "./config.js";
+import { buildOAuth1Header, percentEncode } from "./x-oauth1.js";
 
 const supabase = createClient(config.supabaseUrl, config.supabaseKey);
 
@@ -26,9 +27,17 @@ function engagementScore(m: { like_count: number; retweet_count: number; reply_c
 }
 
 async function fetchMetrics(ids: string[]): Promise<XMetrics> {
-  const url = `https://api.x.com/2/tweets?ids=${ids.join(",")}&tweet.fields=public_metrics`;
-  const response = await fetch(url, {
-    headers: { Authorization: `Bearer ${config.xAccessToken}` }
+  const base = "https://api.x.com/2/tweets";
+  const queryParams = { ids: ids.join(","), "tweet.fields": "public_metrics" };
+  const authHeader = buildOAuth1Header("GET", base, queryParams, config.xCredentials);
+
+  // Build the query string the same way it was signed, so they match exactly.
+  const query = Object.entries(queryParams)
+    .map(([key, value]) => `${percentEncode(key)}=${percentEncode(value)}`)
+    .join("&");
+
+  const response = await fetch(`${base}?${query}`, {
+    headers: { Authorization: authHeader }
   });
 
   const body = await response.json();

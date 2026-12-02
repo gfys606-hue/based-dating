@@ -32,7 +32,7 @@ Keep `AUTO_PUBLISH=false` until you've tested the voice and content.
 
 ## X credentials
 
-Create an X developer project/app and enable user-context posting. Put the resulting user access token in `X_ACCESS_TOKEN`. The agent only needs posting (and, for engagement tracking, read) access — don't give it credentials for unrelated actions.
+Uses OAuth 1.0a (`X_API_KEY`, `X_API_KEY_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TOKEN_SECRET`) rather than OAuth 2.0 — those tokens don't expire, which suits a scheduled job better than a short-lived user-context token would. See `DEPLOY.md` for exactly where to find each value in the X developer portal. The agent only needs posting (and, for engagement tracking, read) access — don't give it credentials for unrelated actions.
 
 **Note:** reading tweet metrics requires an X API tier with tweet lookup access — the free tier has historically only allowed posting. If `track-engagement` fails with 401/403, that's likely why; posting is unaffected either way.
 

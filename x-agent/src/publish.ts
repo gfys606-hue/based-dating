@@ -1,13 +1,18 @@
 import { createClient } from "@supabase/supabase-js";
 import { config } from "./config.js";
+import { buildOAuth1Header } from "./x-oauth1.js";
 
 const supabase = createClient(config.supabaseUrl, config.supabaseKey);
 
 async function publish(text: string) {
-  const response = await fetch("https://api.x.com/2/tweets", {
+  const url = "https://api.x.com/2/tweets";
+  // No query params on this request, so none go into the signature.
+  const authHeader = buildOAuth1Header("POST", url, {}, config.xCredentials);
+
+  const response = await fetch(url, {
     method: "POST",
     headers: {
-      "Authorization": `Bearer ${config.xAccessToken}`,
+      "Authorization": authHeader,
       "Content-Type": "application/json"
     },
     body: JSON.stringify({ text })
