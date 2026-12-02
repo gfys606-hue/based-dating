@@ -6,3 +6,7 @@ app/pubspec.lock
 *.jks
 *.keystore
 key.properties
+
+x-agent/node_modules/
+x-agent/.env
+x-agent/dist/

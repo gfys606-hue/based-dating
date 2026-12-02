@@ -1,0 +1,38 @@
+# Based X Agent: generates a day's worth of draft X posts into Supabase.
+# One-time setup: see x-agent/DEPLOY.md (repo secrets + the x_posts migration).
+name: Based X Agent — generate
+
+on:
+  schedule:
+    # 13:00 UTC = 9:00 AM America/Halifax (adjust if your UTC offset changes with DST)
+    - cron: "0 13 * * *"
+  workflow_dispatch: {}
+
+defaults:
+  run:
+    working-directory: x-agent
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Generate drafts
+        run: npm run generate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SUPABASE_URL: https://dzfnetcoyxjyjtmorfgk.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          MODEL: ${{ vars.X_AGENT_MODEL }}
+          AUTO_PUBLISH: ${{ vars.X_AGENT_AUTO_PUBLISH }}
+          POSTS_PER_DAY: ${{ vars.X_AGENT_POSTS_PER_DAY }}
+          MIN_HOURS_BETWEEN_POSTS: ${{ vars.X_AGENT_MIN_HOURS_BETWEEN_POSTS }}

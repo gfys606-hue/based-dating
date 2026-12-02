@@ -20,6 +20,7 @@ supabase/
   tests/                    local test suite (all rules pass)
 app/                        Flutter app (iOS + Android)
 waitlist/index.html         pre-launch waitlist site (sign-ups go into the `waitlist` table)
+x-agent/                    AI agent that generates and publishes Based's X (Twitter) posts — see x-agent/README.md
 ```
 
 ## Where each rule lives

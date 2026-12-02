@@ -1,0 +1,21 @@
+{
+  "name": "based-x-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "tsx src/generate.ts",
+    "publish": "tsx src/publish.ts",
+    "track-engagement": "tsx src/track-engagement.ts",
+    "agent": "tsx src/agent.ts",
+    "db:setup": "echo 'Run supabase/schema.sql in your Supabase SQL editor'"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "dotenv": "^16.4.7",
+    "openai": "^6.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "devDependencies": {}
+}
