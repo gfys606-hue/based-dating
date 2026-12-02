@@ -37,24 +37,28 @@ class B {
 
   // Brass: the signature color (the intro's words). Main buttons, the logo dot, highlights.
   static const gold = Color(0xFFD9A84E);
-  static const onGold = Color(0xFF1C1009); // text on brass
+  static const onGold = Color(0xFF1C0E07); // text on brass
 
-  // Polished-metal finish: a brushed-brass gradient for buttons, badges, and anything that
-  // should catch the light. Same stops as the site's --metal token, so app and web match.
+  // The bright off-white from the logo artwork — the "BASED" lettering itself, not the metal.
+  static const bright = Color(0xFFFFF6E9);
+
+  // Polished-metal finish: a shiny copper-bronze gradient for buttons, badges, and anything
+  // that should catch the light. Same stops as the site's --metal token, so app and web match.
   static const metal = LinearGradient(
     begin: Alignment(-0.7, -1),
     end: Alignment(0.7, 1),
     colors: [
-      Color(0xFFFFF3D2),
-      Color(0xFFF6E2A8),
-      Color(0xFFE3B45E),
-      Color(0xFFB9823A),
-      Color(0xFF7A5420),
-      Color(0xFFD9A84E),
-      Color(0xFFFFF3D2),
-      Color(0xFFC9933E),
+      Color(0xFFFFF6E9),
+      Color(0xFFF5DDB0),
+      Color(0xFFEBAF63),
+      Color(0xFFD4924B),
+      Color(0xFFA9672E),
+      Color(0xFF6B3F1C),
+      Color(0xFFC27A3C),
+      Color(0xFFFFF6E9),
+      Color(0xFFB9833F),
     ],
-    stops: [0.0, 0.12, 0.28, 0.46, 0.58, 0.74, 0.88, 1.0],
+    stops: [0.0, 0.10, 0.26, 0.42, 0.56, 0.66, 0.82, 0.94, 1.0],
   );
   static List<BoxShadow> get metalGlow => [
         const BoxShadow(color: Color(0x73000000), blurRadius: 24, spreadRadius: -8, offset: Offset(0, 12)),
