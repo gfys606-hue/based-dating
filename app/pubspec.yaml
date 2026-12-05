@@ -43,6 +43,7 @@ flutter:
   assets:
     - assets/intro/
     - assets/icon/mark.png
+    - assets/backgrounds/skyline.jpg
   shaders:
     - shaders/parallax.frag
 
