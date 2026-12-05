@@ -93,6 +93,24 @@ class PlacesApi {
     ].where((r) => r['lat'] != null && r['lng'] != null).toList();
   }
 
+  /// What city/town a GPS fix is in, by asking OpenStreetMap. Returns {name, region} or null
+  /// if nothing usable comes back. Used to find or create a Based city from where you are.
+  static Future<Map<String, String>?> reverseCity(double lat, double lng) async {
+    final uri = Uri.https('nominatim.openstreetmap.org', '/reverse',
+        {'format': 'jsonv2', 'lat': '$lat', 'lon': '$lng', 'zoom': '10', 'addressdetails': '1'});
+    final res = await http.get(uri, headers: {
+      if (!kIsWeb) 'User-Agent': 'BasedSocial/1.0 (https://based-social.com)',
+      'Accept-Language': 'en',
+    });
+    if (res.statusCode != 200) return null;
+    final a = (jsonDecode(res.body)['address'] as Map?)?.cast<String, dynamic>();
+    if (a == null) return null;
+    final name = (a['city'] ?? a['town'] ?? a['village'] ?? a['municipality'] ?? a['county']) as String?;
+    if (name == null || name.trim().isEmpty) return null;
+    final region = (a['state'] ?? a['region']) as String?;
+    return {'name': name.trim(), if (region != null) 'region': region.trim()};
+  }
+
   static String _name(Map<String, dynamic> r) {
     final n = (r['name'] as String?)?.trim();
     if (n != null && n.isNotEmpty) return n;

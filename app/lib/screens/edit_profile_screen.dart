@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import '../services/api.dart';
 import '../services/city_api.dart';
 import '../services/invites_api.dart';
+import '../services/places_api.dart';
 import '../theme.dart';
 import '../widgets/self_expression.dart';
 import '../widgets/signed_photo.dart';
@@ -178,6 +179,32 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final ph = await Api.myPhotos();
     if (mounted) setState(() => _photos = ph);
   }
+
+  // Testing: find (or create) the city for wherever you actually are, instead of picking one
+  // from the curated list. Snaps to an existing city within 200 km; otherwise makes a new one.
+  Future<void> _useMyLocationCity() => _run(() async {
+        var perm = await Geolocator.checkPermission();
+        if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
+        if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
+          throw Exception('Location is blocked. Turn it on in your phone settings to use this.');
+        }
+        final pos = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium, timeLimit: Duration(seconds: 12)),
+        );
+        final place = await PlacesApi.reverseCity(pos.latitude, pos.longitude);
+        if (place == null) throw Exception("Couldn't tell what city you're in. Try picking one from the list instead.");
+        final city = await CityApi.resolveOrCreate(pos.latitude, pos.longitude, place['name']!, region: place['region']);
+        await CityApi.set(city['slug'] as String, lat: pos.latitude, lng: pos.longitude);
+        final cities = await CityApi.open();
+        if (mounted) {
+          setState(() {
+            _cities = cities;
+            _city = city['slug'] as String;
+          });
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text(city['created'] == true ? 'Added ${city['name']} and moved you there.' : 'Moved you to ${city['name']}.')));
+        }
+      });
 
   Future<void> _run(Future<void> Function() f, {String? done}) async {
     setState(() => _busy = true);
@@ -397,6 +424,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         ? '${appName} is only in ${_cities.isEmpty ? 'one city' : _cities.first['name']} for now. More cities open as it grows.'
                         : 'Ouch shows you people in this city.',
                     style: TextStyle(color: B.muted, fontSize: 12.5),
+                  ),
+                  const SizedBox(height: 6),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: _busy ? null : _useMyLocationCity,
+                      icon: const Icon(Icons.my_location, size: 18),
+                      label: const Text('Use my current location instead'),
+                      style: TextButton.styleFrom(padding: EdgeInsets.zero, visualDensity: VisualDensity.compact),
+                    ),
                   ),
                   const SizedBox(height: 22),
                   SectionLabel('Feed distance'),

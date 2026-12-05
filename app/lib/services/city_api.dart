@@ -35,6 +35,19 @@ class CityApi {
     current.value = r == null ? null : Map<String, dynamic>.from(r as Map);
   }
 
+  /// Testing: find (or create, if nothing's within 200 km) the city for a GPS fix, with the
+  /// place name OpenStreetMap gave for it (PlacesApi.reverseCity). Does not switch you to it --
+  /// call [set] with the returned slug to actually move.
+  static Future<Map<String, dynamic>> resolveOrCreate(double lat, double lng, String name, {String? region}) async {
+    final r = await _db.rpc('resolve_or_create_city', params: {
+      'p_lat': lat,
+      'p_lng': lng,
+      'p_name': name,
+      if (region != null) 'p_region': region,
+    });
+    return Map<String, dynamic>.from(r as Map);
+  }
+
   // ---------- admin ----------
   static Future<List<Map<String, dynamic>>> all() async => _rows(await _db.rpc('admin_cities'));
   static Future<void> add(String name, {String? region}) =>
