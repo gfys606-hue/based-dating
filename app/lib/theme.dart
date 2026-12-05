@@ -64,6 +64,10 @@ class B {
         const BoxShadow(color: Color(0x73000000), blurRadius: 24, spreadRadius: -8, offset: Offset(0, 12)),
         BoxShadow(color: gold.withOpacity(isDark ? 0.26 : 0.18), blurRadius: 28, spreadRadius: -8, offset: const Offset(0, 4)),
       ];
+  // Same brass finish as [metal], dimmed -- for a frame that should read as shiny but quiet
+  // (an unselected rail button, say), rather than the full-strength button/badge treatment.
+  static LinearGradient metalWithOpacity(double o) =>
+      LinearGradient(begin: metal.begin as Alignment, end: metal.end as Alignment, stops: metal.stops, colors: [for (final c in metal.colors) c.withOpacity(o)]);
   // brass for text and icons on the page: deeper on parchment so it stays readable
   static Color get goldInk => _c(0xFF94621C, 0xFFD9A84E);
   // The feature card on Home (tonight's call): oxblood leather in both modes.
@@ -147,7 +151,11 @@ class B {
         color: card.withOpacity(isDark ? 0.90 : 0.93), // the castle walls show faintly around the edges
         borderRadius: BorderRadius.circular(radius),
         boxShadow: shadow,
-        border: Border.all(color: border ?? lineWarm, width: border == null ? 0.8 : 1.5),
+        // No explicit color asked for: frame the card/post in the house brass finish instead of
+        // a flat hairline, so every card on every page catches the light like the buttons do.
+        // A caller asking for a specific color (urgent, caution, "live now"...) still gets that
+        // flat color -- those are status frames, not decoration, and shouldn't go metallic.
+        border: border != null ? Border.all(color: border, width: 1.5) : GradientBoxBorder(gradient: metalWithOpacity(isDark ? 0.8 : 0.9), width: 1.2),
       );
 
   /// An embossed "key cap" for the active tab on the nav bar / rail: a raised, lit-from-above
@@ -160,7 +168,7 @@ class B {
           stops: const [0, 0.4, 1],
         ),
         borderRadius: BorderRadius.circular(radius),
-        border: Border(top: BorderSide(color: Colors.white.withOpacity(.1), width: 1)),
+        border: GradientBoxBorder(gradient: metal, width: 1.2),
         boxShadow: const [
           BoxShadow(color: Color(0x4D000000), blurRadius: 8, offset: Offset(0, 3)),
         ],
@@ -334,4 +342,38 @@ class B {
       ),
     );
   }
+}
+
+/// A border painted with a gradient (plain [Border] only takes flat colors). Used for the
+/// house "shiny brass" frame on cards, posts and rail buttons -- paints a ring the width of
+/// [width] in [gradient], following whatever corner radius the box itself is drawn with.
+class GradientBoxBorder extends BoxBorder {
+  const GradientBoxBorder({required this.gradient, this.width = 1.0});
+  final Gradient gradient;
+  final double width;
+
+  @override
+  BorderSide get top => BorderSide(width: width, color: const Color(0x00000000));
+  @override
+  BorderSide get bottom => BorderSide(width: width, color: const Color(0x00000000));
+
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.all(width);
+
+  @override
+  bool get isUniform => true;
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection, BoxShape shape = BoxShape.rectangle, BorderRadius? borderRadius}) {
+    final RRect outer = (borderRadius ?? BorderRadius.zero).resolve(textDirection).toRRect(rect);
+    final RRect inner = outer.deflate(width);
+    final Path ring = Path()
+      ..fillType = PathFillType.evenOdd
+      ..addRRect(outer)
+      ..addRRect(inner);
+    canvas.drawPath(ring, Paint()..shader = gradient.createShader(rect));
+  }
+
+  @override
+  ShapeBorder scale(double t) => GradientBoxBorder(gradient: gradient, width: width * t);
 }

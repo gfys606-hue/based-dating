@@ -90,7 +90,15 @@ class ModuleRail extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 150),
             height: 58,
-            decoration: on ? B.raisedTab() : null,
+            // Every button gets a thin brass frame, same finish as the active one's -- just
+            // dimmed down when it isn't selected, so the whole rail reads as a row of shiny
+            // keys rather than one lit button floating among plain ones.
+            decoration: on
+                ? B.raisedTab()
+                : BoxDecoration(
+                    borderRadius: BorderRadius.circular(4),
+                    border: GradientBoxBorder(gradient: B.metalWithOpacity(.3), width: 1),
+                  ),
             child: Stack(alignment: Alignment.center, children: [
               if (m.brandMark)
                 // The logo itself, in its true metal color — it's the brand, not a status icon,
