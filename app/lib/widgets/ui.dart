@@ -47,11 +47,26 @@ class Avatar extends StatelessWidget {
   final double size;
   final bool square;
   @override
-  Widget build(BuildContext context) => SizedBox(
-        width: size,
-        height: size,
-        child: SignedPhoto(path, radius: square ? size * .3 : size / 2),
-      );
+  Widget build(BuildContext context) {
+    final outerRadius = square ? size * .3 + 2 : (size + 4) / 2;
+    final innerRadius = square ? size * .3 : size / 2;
+    // A thin brass ring so every profile picture reads as a finished, framed object rather
+    // than a loose square of pixels -- same B.metal finish as buttons and badges.
+    return Container(
+      width: size + 4,
+      height: size + 4,
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(outerRadius),
+        gradient: B.metal,
+        boxShadow: [BoxShadow(color: B.gold.withOpacity(.35), blurRadius: 6, spreadRadius: -2)],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(innerRadius),
+        child: SignedPhoto(path, radius: innerRadius),
+      ),
+    );
+  }
 }
 
 /// Thin progress bar showing how much of a deadline is left.
