@@ -27,6 +27,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   List<Map<String, dynamic>> _topics = [];
   Set<int> _picked = {};
   final _name = TextEditingController();
+  final _bio = TextEditingController();
   final _stance = TextEditingController();
   Map<String, dynamic>? _me; // my profile as others see it: voice, stance, lately
   String _range = 'global';
@@ -45,6 +46,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   void dispose() {
     _name.dispose();
+    _bio.dispose();
     _stance.dispose();
     super.dispose();
   }
@@ -64,6 +66,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       final p = r[0] as Map<String, dynamic>?;
       setState(() {
         _name.text = p?['display_name'] as String? ?? '';
+        _bio.text = p?['bio'] as String? ?? '';
         _range = p?['feed_range'] as String? ?? 'global';
         _photos = List<Map<String, dynamic>>.from(r[1] as List);
         _topics = List<Map<String, dynamic>>.from(r[2] as List);
@@ -270,8 +273,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Pick at least 5 interests.')));
       return;
     }
+    final bio = _bio.text.trim();
     await _run(() async {
-      await Api.updateProfile({'display_name': name, 'feed_range': _range});
+      await Api.updateProfile({'display_name': name, 'feed_range': _range, 'bio': bio.isEmpty ? null : bio});
       await Api.setTopics(_picked);
       if (mounted) setState(() => _dirty = false);
     }, done: 'Saved.');
@@ -329,6 +333,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     onChanged: (_) => setState(() => _dirty = true),
                   ),
                   const SizedBox(height: 22),
+                  SectionLabel('Bio'),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: _bio,
+                    maxLength: 300,
+                    minLines: 3,
+                    maxLines: 6,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: const InputDecoration(hintText: 'A few lines about you (optional).'),
+                    onChanged: (_) => setState(() => _dirty = true),
+                  ),
+                  const SizedBox(height: 14),
                   SectionLabel('Your city'),
                   const SizedBox(height: 8),
                   DropdownButtonFormField<String>(

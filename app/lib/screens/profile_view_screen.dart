@@ -12,7 +12,7 @@ import '../widgets/signed_photo.dart';
 import '../brand.dart';
 import 'intents_screen.dart';
 
-/// A profile = photos + interests (shared ones highlighted) + recent activity. No bio.
+/// A profile = photos + bio + interests (shared ones highlighted) + recent activity.
 class ProfileViewScreen extends StatelessWidget {
   const ProfileViewScreen({super.key, required this.userId});
   final String userId;
@@ -151,6 +151,10 @@ class ProfileBody extends StatelessWidget {
         if (profile['is_me'] != true) ...[
           const SizedBox(height: 12),
           FriendButton(userId: profile['id'] as String, name: profile['name'] as String),
+        ],
+        if ((profile['bio'] as String?)?.isNotEmpty == true) ...[
+          const SizedBox(height: 14),
+          Text(profile['bio'] as String, style: TextStyle(fontSize: 15, height: 1.4)),
         ],
         if (lately.isNotEmpty) ...[
           const SizedBox(height: 14),
