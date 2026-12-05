@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../brand.dart';
 import '../services/api.dart';
 import '../services/conduct_api.dart';
 import '../theme.dart';
@@ -30,13 +31,23 @@ class AdminReviewScreen extends StatelessWidget {
   const AdminReviewScreen({super.key});
   @override
   Widget build(BuildContext context) => DefaultTabController(
-        length: 4,
+        length: kVenuesEnabled ? 4 : 3,
         child: Scaffold(
           appBar: AppBar(
             title: Text('Safety review', style: B.heading(22)),
-            bottom: const TabBar(tabs: [Tab(text: 'Reports'), Tab(text: 'Appeals'), Tab(text: 'Photos'), Tab(text: 'Venues')]),
+            bottom: TabBar(tabs: [
+              const Tab(text: 'Reports'),
+              const Tab(text: 'Appeals'),
+              const Tab(text: 'Photos'),
+              if (kVenuesEnabled) const Tab(text: 'Venues'),
+            ]),
           ),
-          body: const TabBarView(children: [_ReportsTab(), _AppealsTab(), _PhotosTab(), AdminVenuesTab()]),
+          body: TabBarView(children: [
+            const _ReportsTab(),
+            const _AppealsTab(),
+            const _PhotosTab(),
+            if (kVenuesEnabled) const AdminVenuesTab(),
+          ]),
         ),
       );
 }

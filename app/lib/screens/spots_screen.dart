@@ -188,7 +188,7 @@ class _SpotsScreenState extends State<SpotsScreen> {
           for (final s in _spots) _spotTile(s),
 
           // ---- Partner venues: places that work with Based (tables for your herd, passes for friends) ----
-          if (_partners.isNotEmpty) ...[
+          if (kVenuesEnabled && _partners.isNotEmpty) ...[
             const SizedBox(height: 24),
             SectionLabel('Partner venues', color: B.accentStrong),
             const SizedBox(height: 4),
@@ -290,7 +290,7 @@ class _SpotsScreenState extends State<SpotsScreen> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Flexible(child: Text(p['name'] as String, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
-              if (p['partner'] == true) ...[
+              if (kVenuesEnabled && p['partner'] == true) ...[
                 const SizedBox(width: 6),
                 Icon(Icons.verified_outlined, size: 15, color: B.goldInk),
               ],
