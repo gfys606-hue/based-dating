@@ -31,7 +31,7 @@ class ModuleRail extends StatelessWidget {
   /// Draw a divider after this item index (separates dating from the other modules).
   final int? dividerAfter;
 
-  static const width = 68.0;
+  static const width = 78.0;
 
   @override
   Widget build(BuildContext context) {
@@ -89,6 +89,10 @@ class ModuleRail extends StatelessWidget {
           onTap: () => onTap(i),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 150),
+            // Every button is the exact same box, whatever its label -- width fills the rail
+            // (the Padding above is the only thing narrowing it), so none grows or shrinks
+            // to fit its own word.
+            width: double.infinity,
             height: 58,
             // Every button gets a thin brass frame, same finish as the active one's -- just
             // dimmed down when it isn't selected, so the whole rail reads as a row of shiny
@@ -108,12 +112,28 @@ class ModuleRail extends StatelessWidget {
                 Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Icon(on ? m.activeIcon : m.icon, size: 22, color: on ? Colors.white : B.onPanelMuted),
                   const SizedBox(height: 4),
-                  Text(m.label.toUpperCase(),
-                      style: TextStyle(
-                          fontSize: 9.5,
-                          letterSpacing: 1.0,
-                          fontWeight: on ? FontWeight.w700 : FontWeight.w600,
-                          color: on ? Colors.white : B.onPanelMuted)),
+                  // Shrink the label to fit on one line rather than wrapping "DISCOVER" onto a
+                  // second line the fixed-height button then clips -- every word stays whole.
+                  // The explicit full-width box gives FittedBox a definite width to shrink to,
+                  // instead of guessing from loose constraints.
+                  SizedBox(
+                    width: double.infinity,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(m.label.toUpperCase(),
+                            maxLines: 1,
+                            softWrap: false,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: 9.5,
+                                letterSpacing: 1.0,
+                                fontWeight: on ? FontWeight.w700 : FontWeight.w600,
+                                color: on ? Colors.white : B.onPanelMuted)),
+                      ),
+                    ),
+                  ),
                 ]),
               if (m.badge && !on)
                 Positioned(top: 9, right: 14, child: CircleAvatar(radius: 4, backgroundColor: B.gold)),
