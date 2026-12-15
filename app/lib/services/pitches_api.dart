@@ -18,7 +18,8 @@ class PitchesApi {
   static Future<Map<String, dynamic>> options() async =>
       _options ??= Map<String, dynamic>.from(await _db.rpc('pitch_options') as Map);
 
-  /// view: 'for_you' (fits you) or 'all' (every pitch in your city). ask: only pitches with this ask.
+  /// view: 'for_you' (fits you, your city by default) or 'all' (every posted pitch, any city,
+  /// interest match or not). ask: only pitches with this ask.
   static Future<List<Map<String, dynamic>>> pitches({String view = 'for_you', String? ask}) async =>
       _rows(await _db.rpc('get_pitches', params: {'p_view': view, 'p_ask': ask, 'p_limit': 40}));
 
