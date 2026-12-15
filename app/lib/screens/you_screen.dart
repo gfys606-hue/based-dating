@@ -280,6 +280,19 @@ class YouScreen extends StatelessWidget {
             ]);
           },
         ),
+        const SizedBox(height: 10),
+        Container(
+          decoration: B.cardBox(),
+          child: ValueListenableBuilder<bool>(
+            valueListenable: B.introEnabled,
+            builder: (context, on, _) => SwitchListTile(
+              value: on,
+              title: const Text('Opening'),
+              subtitle: Text(on ? 'The door intro plays once each time you open the app.' : 'Off: straight to your feed when you open the app.'),
+              onChanged: B.setIntroEnabled,
+            ),
+          ),
+        ),
         const SizedBox(height: 20),
         const SectionLabel('Account'),
         const SizedBox(height: 10),

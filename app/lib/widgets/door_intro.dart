@@ -7,12 +7,13 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../theme.dart';
 
-/// The opening (about 11 seconds, tap to skip), made from two real photographs
+/// The opening (about 6.5 seconds, tap to skip), made from two real photographs
 /// (tools/intro_photo): an antique bookcase in lamplight, and a vaulted brick cellar.
 /// The lamp comes up, one pale book tilts out like a lever, a seam of warm light traces the
 /// shelves, the bookcase cracks open, holds, then swings wide. You walk through into the
-/// cellar, and "The Door" rises out of the dark at the end of the arches, then
-/// "is not for everyone." Plays once each time the app is opened.
+/// cellar, and "The Door" rises out of the dark at the end of the arches in the house's own
+/// shiny brass finish, then "is not for everyone." Plays once each time the app is opened --
+/// turn it off for good in You → Appearance.
 class DoorIntro extends StatefulWidget {
   const DoorIntro({super.key, required this.child});
   final Widget child;
@@ -40,8 +41,8 @@ class _Imgs {
 }
 
 class _DoorIntroState extends State<DoorIntro> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 11000));
-  bool _show = !DoorIntro._played;
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 6500));
+  bool _show = !DoorIntro._played && B.introEnabled.value;
   bool _fading = false;
   _Imgs? _imgs;
 
@@ -331,7 +332,8 @@ class _IntroPainter extends CustomPainter {
     final finalY = math.min(h - pad.bottom - bigSize * 2.0, h * 0.70);
     final rise = _seg(t, 0.60, 0.77, Curves.easeOutCubic);
     final second = _seg(t, 0.68, 0.81, Curves.easeOut);
-    _rise(canvas, size, 'The Door', big.copyWith(fontSize: bigSize, letterSpacing: 2, color: B.gold), rise, rise,
+    // the title itself in the house's shiny brass finish, same as every button and card frame
+    _riseMetal(canvas, size, 'The Door', big.copyWith(fontSize: bigSize, letterSpacing: 2), rise, rise,
         from, Offset(w / 2, finalY), textOut);
     _rise(canvas, size, 'is not for everyone.', small.copyWith(fontSize: bigSize * 0.48, color: const Color(0xFFEDE3C8)), rise,
         second, from + Offset(0, bigSize * 0.11), Offset(w / 2, finalY + bigSize * 0.92), textOut);
@@ -377,6 +379,40 @@ class _IntroPainter extends CustomPainter {
     canvas.translate(pos.dx, pos.dy);
     canvas.scale(scale);
     tp.paint(canvas, Offset(-tp.width / 2, -tp.height / 2));
+    canvas.restore();
+  }
+
+  /// Same rise as [_rise], but filled with the house's shiny brass gradient (the same finish
+  /// as every button and card frame) instead of a flat color, so the title catches the light.
+  void _riseMetal(Canvas canvas, Size size, String text, TextStyle style, double p, double show, Offset from, Offset to, double fade) {
+    fade *= show;
+    if (p <= 0 || fade <= 0) return;
+    final pos = Offset.lerp(from, to, p)!;
+    final scale = 0.12 + 0.88 * p;
+    final opacity = ((0.15 + 0.85 * p) * fade).clamp(0.0, 1.0);
+    // lay the text out once plain, to know the box the gradient shader should span
+    final plain = TextPainter(text: TextSpan(text: text, style: style), textDirection: TextDirection.ltr, textAlign: TextAlign.center)
+      ..layout(maxWidth: size.width - 32);
+    final box = Rect.fromLTWH(-plain.width / 2, -plain.height / 2, plain.width, plain.height);
+    final metallic = TextPainter(
+        text: TextSpan(
+            text: text,
+            style: style.copyWith(
+              shadows: [
+                Shadow(color: _warm.withOpacity((0.55 * (1 - p * 0.5)).clamp(0.0, 1.0)), blurRadius: 28),
+                Shadow(color: Colors.black.withOpacity(0.85), blurRadius: 12, offset: const Offset(0, 2)),
+              ],
+              foreground: Paint()..shader = B.metal.createShader(box),
+            )),
+        textDirection: TextDirection.ltr,
+        textAlign: TextAlign.center)
+      ..layout(maxWidth: size.width - 32);
+    canvas.save();
+    canvas.translate(pos.dx, pos.dy);
+    canvas.scale(scale);
+    canvas.saveLayer(box.inflate(40), Paint()..color = Colors.white.withOpacity(opacity));
+    metallic.paint(canvas, Offset(-metallic.width / 2, -metallic.height / 2));
+    canvas.restore();
     canvas.restore();
   }
 

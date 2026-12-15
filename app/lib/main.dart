@@ -82,6 +82,7 @@ class _BootState extends State<_Boot> {
       await _run('Loading your settings', () async {
         await B.loadMode();
         await B.loadPalette();
+        await B.loadIntroSetting();
       }, seconds: 5, required: false);
       Castle.load(); // the castle's walls (shown behind every screen); doesn't hold up the launch
       await _run('Setting up notifications', Push.init, seconds: 8, required: false);

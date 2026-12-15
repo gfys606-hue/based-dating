@@ -216,6 +216,24 @@ class B {
     } catch (_) {}
   }
 
+  // ---------- Opening (the door intro animation): on by default, off in You → Appearance ----------
+  static final introEnabled = ValueNotifier<bool>(true);
+
+  static Future<void> loadIntroSetting() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      introEnabled.value = p.getBool('intro_enabled') ?? true;
+    } catch (_) {}
+  }
+
+  static Future<void> setIntroEnabled(bool v) async {
+    introEnabled.value = v;
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setBool('intro_enabled', v);
+    } catch (_) {}
+  }
+
   /// Body text a touch heavier than default so it reads crisp on dark backgrounds.
   static TextTheme _bolder(TextTheme t) => t.copyWith(
         bodyLarge: t.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
