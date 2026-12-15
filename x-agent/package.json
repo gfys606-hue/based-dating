@@ -8,7 +8,6 @@
     "publish": "tsx src/publish.ts",
     "track-engagement": "tsx src/track-engagement.ts",
     "agent": "tsx src/agent.ts",
-    "feed-generate": "tsx src/feed-generate.ts",
     "db:setup": "echo 'Run supabase/schema.sql in your Supabase SQL editor'"
   },
   "dependencies": {
