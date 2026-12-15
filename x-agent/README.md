@@ -39,3 +39,12 @@ Uses OAuth 1.0a (`X_API_KEY`, `X_API_KEY_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_TO
 ## Important
 
 This is deliberately a content-and-publishing agent, not an engagement-spam bot. X's rules and API capabilities can change, so review current X automation rules before enabling autonomous behavior.
+
+## In-app feed agent (unrelated to X)
+
+This folder also holds `src/feed-generate.ts`, a separate daily job that refreshes the
+app's own Home/Discover feed (Supabase table `posts`) with a mix of scrappy/unconventional
+builder stories and latest-tech posts. It shares this package's dependencies but needs none
+of the X credentials above -- only `OPENAI_API_KEY`, `SUPABASE_URL` and
+`SUPABASE_SERVICE_ROLE_KEY`. Scheduled by `.github/workflows/feed-generate.yml` (daily); run
+locally with `npm run feed-generate`.
