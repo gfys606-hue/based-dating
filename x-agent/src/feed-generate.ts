@@ -1,8 +1,10 @@
 // Daily refresh for the in-app feed (Home + Discover): generates a handful of new posts
-// to the `posts` table, about 3 in 4 scrappy/unconventional builder stories and 1 in 4
-// latest-tech/invention posts, authored by existing non-admin members (never the owner --
-// Home hides your own posts from yourself). Doesn't touch X/Twitter at all; kept separate
-// from the rest of this package's config so it needs none of the X credentials.
+// to the `posts` table -- a 3-way mix of about half "a Based idea that got built" posts
+// (promotes Based's own Ideas/Pitches loop), with the other half split 3:1 between scrappy/
+// unconventional builder stories and latest-tech/invention posts. Authored by existing
+// non-admin members (never the owner -- Home hides your own posts from yourself). Doesn't
+// touch X/Twitter at all; kept separate from the rest of this package's config so it needs
+// none of the X credentials.
 import "dotenv/config";
 import OpenAI from "openai";
 import { createClient } from "@supabase/supabase-js";
@@ -18,9 +20,10 @@ const supabaseUrl = required("SUPABASE_URL");
 const supabaseKey = required("SUPABASE_SERVICE_ROLE_KEY");
 const model = process.env.MODEL || "gpt-5";
 const postsPerDay = Number(process.env.FEED_POSTS_PER_DAY || 4);
-// Keep the same mix the cold-start seed used: mostly scrappy builder stories, a quarter
-// latest-tech/invention headlines.
-const BUILDER_SHARE = 0.75;
+// Keep the same mix the cold-start seed used: half "a Based idea got built" posts, and the
+// other half split 3:1 between scrappy builder stories and latest-tech/invention headlines.
+const BASED_BUILT_SHARE = 0.5;
+const BUILDER_SHARE_OF_REST = 0.75;
 
 const openai = new OpenAI({ apiKey: openaiKey });
 const supabase = createClient(supabaseUrl, supabaseKey);
@@ -33,9 +36,16 @@ const TOPIC_SLUGS = [
   "cybersecurity", "tech",
 ];
 
-async function generateOne(kind: "builder" | "tech"): Promise<string> {
+async function generateOne(kind: "based" | "builder" | "tech"): Promise<string> {
   const brief =
-    kind === "builder"
+    kind === "based"
+      ? `Write as a Based member sharing that an idea they (or someone else) posted or pitched on ` +
+        `Based actually got built. It should read like a real update: the idea started as a post here, ` +
+        `other members backed it or got behind it, and now there's a real, specific, small-scale thing ` +
+        `(a gadget, an app, a tool, a kit, a little business) that exists because of it. Always mention ` +
+        `"Based" by name once, naturally (posted it here / pitched on Based / backed the idea here). ` +
+        `Specific and concrete -- never generic "someone built an app" filler.`
+      : kind === "builder"
       ? `Write about ONE real-feeling story of an ordinary person (or two), not a company and not ` +
         `a big lab, solving a real problem themselves in a scrappy, unconventional way. Think: a $40 ` +
         `DIY water filter, a pollinating drone built from a hobby quadcopter, a mechanic converting ` +
@@ -97,7 +107,9 @@ async function main() {
   }
 
   for (let i = 0; i < postsPerDay; i++) {
-    const kind = Math.random() < BUILDER_SHARE ? "builder" : "tech";
+    const r = Math.random();
+    const kind: "based" | "builder" | "tech" =
+      r < BASED_BUILT_SHARE ? "based" : r < BASED_BUILT_SHARE + (1 - BASED_BUILT_SHARE) * BUILDER_SHARE_OF_REST ? "builder" : "tech";
     const body = await generateOne(kind);
     const topicId = pickTopicId(body, topics);
     const author = authors[Math.floor(Math.random() * authors.length)];
