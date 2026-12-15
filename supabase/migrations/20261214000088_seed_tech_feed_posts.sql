@@ -1,5 +1,6 @@
--- Seed the feed (Home + Discover) with a stream of posts about revolutionary tech and
--- inventions, so the feed has real content to scroll through.
+-- Seed the feed (Home + Discover) with a stream of posts about people building unconventional,
+-- scrappy solutions to real problems -- not big-company product launches, but one person (or
+-- two) solving something themselves with whatever they had.
 --  * Authored by existing non-admin members (test profiles if any exist, otherwise any other
 --    active member) round-robin, never the owner -- Home hides your own posts from yourself.
 --  * Spread across the last couple of days (not all at once) so it reads as an ongoing stream
@@ -10,24 +11,24 @@ do $$
 declare
   v_authors uuid[];
   v_topic_slugs text[] := array[
-    'space','ai','robotics','energy-tech','evs','gadgets','product-design',
-    'data','software','cybersecurity','ai','space','robotics','energy-tech'
+    'diy','agriculture','robotics','energy-tech','product-design','startups','gadgets',
+    'small-business','ai','evs','entrepreneurship','side-hustles','data','software'
   ];
   v_posts text[] := array[
-    'Starship''s booster was caught out of the sky by the launch tower''s arms instead of landing on legs or a barge. Fully reusable orbital rockets could make getting to space 100x cheaper within a decade. What would you build if a launch cost what a plane ticket does today?',
-    'The newest research models can now work through multi-hour reasoning chains on open problems instead of just answering one question at a time. We''ve gone from autocomplete to something that looks like it''s actually planning. Where''s the line between a tool and a collaborator, for you?',
-    'Humanoid robots are doing warehouse shift work now -- folding, sorting, shelf-stocking -- on the same hardware that does backflips in the demo reel. Years before they show up in anyone''s home, they''re quietly becoming coworkers.',
-    'A handful of fusion startups say net-positive power on the grid could be 10-15 years out, not the "always 30 years away" joke it''s been since the 1950s. If it actually lands, what changes first -- your power bill, or the whole energy map?',
-    'Solid-state batteries are leaving the lab for real production cars, promising roughly double the range and a fraction of the charge time of today''s lithium-ion packs. Would a 10-minute full charge finally get you off gas?',
-    'A paralyzed patient is playing games and browsing the web using a cursor controlled by thought alone, a year after a brain-computer interface implant. It went from lab demo to someone''s daily life fast. Would you get one if it gave you a real edge?',
-    'Spatial computing headsets are starting to replace a laptop for actual daily work -- docs, calls, even workouts, all floating wherever you point -- instead of feeling like a gimmick. Does that replace your laptop, or stay a novelty?',
-    'AI models can now predict a protein''s 3D shape from its genetic sequence in seconds, work that used to take years to measure by hand in a lab. The entire predicted structure database was made free for researchers everywhere. How many diseases get cured faster because of a tool like that?',
-    'Coding assistants are shipping entire pull requests on their own now, with a human just reviewing the diff before merge. Software is quietly becoming something you describe instead of type line by line. Does that change what you''d tell a kid to study?',
-    'Quantum computers aren''t breaking real-world encryption yet, but governments are already switching to "post-quantum" standards -- because data stolen today could just get decrypted later once they can. Store now, decrypt later is a strange kind of time bomb.',
-    'A surgical robot performed a fully autonomous keyhole procedure on a test subject with no human hand on the controls, just supervision. We''re not far from an AI doing the cutting while the surgeon watches the margins. Comforting, or unsettling?',
-    'A startup is 3D-printing entire rocket engines as single pieces of metal, turning what used to be thousands of welded parts into one print job measured in days. Manufacturing is turning out to be the real bottleneck getting unstuck, not the physics.',
-    'Humanoid robots folding laundry and sorting packages in real warehouses, not just stage demos, feels like the quiet part of the robotics story. The first humanoid robot most people meet in person might be a coworker, not a toy.',
-    'A lab-grown diamond semiconductor reportedly beat silicon on heat tolerance by a wide margin, which could let chips run hotter and faster without melting down. Half of "revolutionary" tech starts in materials science nobody outside the lab ever hears about.'
+    'A guy built a $40 water filter out of sand, charcoal and a 5-gallon bucket that clears a liter of water in under a minute -- no grid, no replacement cartridges. Sometimes the breakthrough isn''t a new material, it''s refusing to buy the expensive version.',
+    'A teenager on her family''s farm built a solar-powered fridge from scrap parts and a thermoelectric cooler instead of a compressor -- no fuel, no noise, runs off one panel. Her neighbors are now asking her to build them one too.',
+    'An orchard owner tired of losing bees built a pollinating drone that bumps between blossoms like an actual insect, out of a hobby quadcopter and a 3D-printed brush. Didn''t wait for a lab -- just needed this year''s crop pollinated.',
+    'A mechanic converts old trucks to electric in his own shop using salvaged battery packs pulled from wrecked EVs, at a fraction of a factory conversion kit''s price. Could junkyards end up being the unlikely supply chain for the next decade of EVs?',
+    'Someone designed a prosthetic leg for a three-legged dog from a 3D scan and a printer that costs less than a nice bike, then put the design file online for free. Any vet clinic with a printer can make the next one in an afternoon.',
+    'Two college students are using mushroom mycelium to break down plastic waste instead of melting or burning it, growing the fungus directly on shredded bottles inside an old shipping container. Their first "factory" cost less than a used car.',
+    'A nurse frustrated with $400 diagnostic kits built her own from a phone camera, a 3D-printed lens attachment and open-source software, for under $20 in parts. The expensive version wasn''t solving the problem -- it was pricing people out of it.',
+    'A welder turned shipping containers into off-grid tiny homes for under $15,000 each, insulated with recycled denim and wired for solar from day one. He''s booked eight months out, still doing it solo.',
+    'A small team trained a tiny, offline model to spot crop disease from a phone photo in places with no reliable internet, instead of chasing a bigger cloud model. Is making something deliberately dumber the unconventional move that actually gets it used?',
+    'A father built an electric, wheelchair-accessible bike for his son out of a regular e-bike frame and a welded sidecar, because nothing on the market fit what his kid actually needed. The hardest problems to solve are often the ones built for an audience of one.',
+    'A fisherman''s co-op started selling straight to restaurants same-day, cutting out three layers of middlemen, using nothing but a group chat and a shared spreadsheet before anyone wrote a line of code. The business was working before the app even existed.',
+    'A machinist builds custom prosthetic hands for kids on his home 3D printer, in whatever color or superhero theme they ask for, and charges only for materials. Kids outgrow a $10,000 prosthetic every year or two -- what changes once the replacement costs $50?',
+    'A retired engineer is mapping every pothole in his city himself, with a $30 vibration sensor strapped to his bike feeding a spreadsheet, because the city''s official reporting app sat unused. Sometimes the fix is just showing up with better data than the people who were supposed to collect it.',
+    'A solo developer built a translation app for sign language instead of spoken language, a niche none of the big players had touched, after watching his deaf cousin struggle at a doctor''s appointment. The audience nobody else wanted turned out to be the whole point.'
   ];
   i int;
   v_author uuid;
@@ -45,7 +46,7 @@ begin
   ) x;
 
   if v_authors is null or array_length(v_authors, 1) = 0 then
-    raise notice 'No non-admin member to author these as -- skipping the tech-feed seed.';
+    raise notice 'No non-admin member to author these as -- skipping the builders-feed seed.';
     return;
   end if;
 
@@ -64,5 +65,5 @@ begin
     v_made := v_made + 1;
   end loop;
 
-  raise notice 'Seeded % tech/invention posts.', v_made;
+  raise notice 'Seeded % unconventional-builders posts.', v_made;
 end $$;
