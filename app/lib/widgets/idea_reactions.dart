@@ -325,8 +325,13 @@ class OwnIdeaReactions extends StatelessWidget {
           child: Text(temperatureLabels[temp] ?? temp, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
         ),
         const SizedBox(width: 8),
-        Flexible(child: Text('Temperature · only you see this', style: TextStyle(fontSize: 12, color: B.muted))),
-        const Spacer(),
+        // Expanded (not Flexible) takes all the leftover width itself, so there's nothing left
+        // for a Spacer to also claim -- the old pairing could squeeze this down to a sliver and
+        // wrap "Temperature" one letter per line. One line, truncated with "..." if it must.
+        Expanded(
+          child: Text('Temperature · only you see this',
+              maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: B.muted)),
+        ),
         TextButton.icon(
           onPressed: () async {
             await openIdeaConvo(context, 'idea', ideaId, title);

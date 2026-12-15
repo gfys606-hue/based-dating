@@ -365,13 +365,18 @@ class _PostCardState extends State<_PostCard> {
               onTap: () => _toggleHelp(p['post_id'] as String),
             ),
           if (p['like_count'] != null)
-            Flexible(
+            // Expanded (not Flexible, and no competing Spacer) so this can only shrink down to
+            // an ellipsis on one line, never wrap "likes" one letter per line in a squeezed Row.
+            Expanded(
               child: Text(
                 '${p['like_count']} likes${(p['help_count'] ?? 0) > 0 ? ' · ${p['help_count']} helped' : ''} · only you see this',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 13, color: B.muted),
               ),
-            ),
-          const Spacer(),
+            )
+          else
+            const Spacer(),
           IconButton(
             tooltip: 'Comments',
             icon: const Icon(Icons.mode_comment_outlined),
