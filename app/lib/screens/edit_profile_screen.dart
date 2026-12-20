@@ -29,6 +29,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Set<int> _picked = {};
   final _name = TextEditingController();
   final _bio = TextEditingController();
+  final _building = TextEditingController();
+  final _canHelpWith = TextEditingController();
   final _stance = TextEditingController();
   Map<String, dynamic>? _me; // my profile as others see it: voice, stance, lately
   String _range = 'global';
@@ -48,6 +50,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   void dispose() {
     _name.dispose();
     _bio.dispose();
+    _building.dispose();
+    _canHelpWith.dispose();
     _stance.dispose();
     super.dispose();
   }
@@ -68,6 +72,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       setState(() {
         _name.text = p?['display_name'] as String? ?? '';
         _bio.text = p?['bio'] as String? ?? '';
+        _building.text = p?['building'] as String? ?? '';
+        _canHelpWith.text = p?['can_help_with'] as String? ?? '';
         _range = p?['feed_range'] as String? ?? 'global';
         _photos = List<Map<String, dynamic>>.from(r[1] as List);
         _topics = List<Map<String, dynamic>>.from(r[2] as List);
@@ -301,8 +307,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       return;
     }
     final bio = _bio.text.trim();
+    final building = _building.text.trim();
+    final canHelpWith = _canHelpWith.text.trim();
     await _run(() async {
-      await Api.updateProfile({'display_name': name, 'feed_range': _range, 'bio': bio.isEmpty ? null : bio});
+      await Api.updateProfile({
+        'display_name': name,
+        'feed_range': _range,
+        'bio': bio.isEmpty ? null : bio,
+        'building': building.isEmpty ? null : building,
+        'can_help_with': canHelpWith.isEmpty ? null : canHelpWith,
+      });
       await Api.setTopics(_picked);
       if (mounted) setState(() => _dirty = false);
     }, done: 'Saved.');
@@ -357,6 +371,30 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     maxLength: 40,
                     textCapitalization: TextCapitalization.words,
                     decoration: const InputDecoration(hintText: 'First name', counterText: ''),
+                    onChanged: (_) => setState(() => _dirty = true),
+                  ),
+                  const SizedBox(height: 22),
+                  SectionLabel('Building'),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: _building,
+                    maxLength: 140,
+                    minLines: 1,
+                    maxLines: 3,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: const InputDecoration(hintText: "What are you building right now? (optional)"),
+                    onChanged: (_) => setState(() => _dirty = true),
+                  ),
+                  const SizedBox(height: 18),
+                  SectionLabel('Can help with'),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: _canHelpWith,
+                    maxLength: 140,
+                    minLines: 1,
+                    maxLines: 3,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: const InputDecoration(hintText: "What can you offer or help someone else with? (optional)"),
                     onChanged: (_) => setState(() => _dirty = true),
                   ),
                   const SizedBox(height: 22),

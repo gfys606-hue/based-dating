@@ -148,6 +148,28 @@ class ProfileBody extends StatelessWidget {
               Text('JOINED THROUGH ${(profile['joined_via'] as String).toUpperCase()}', style: B.label.copyWith(color: B.accentStrong)),
             ]),
           ),
+        if ((profile['building'] as String?)?.isNotEmpty == true || (profile['can_help_with'] as String?)?.isNotEmpty == true) ...[
+          const SizedBox(height: 10),
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if ((profile['building'] as String?)?.isNotEmpty == true)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: RichText(
+                  text: TextSpan(style: TextStyle(fontSize: 15, height: 1.4, color: B.ink), children: [
+                    TextSpan(text: 'Building: ', style: TextStyle(fontWeight: FontWeight.w800, color: B.goldInk)),
+                    TextSpan(text: profile['building'] as String),
+                  ]),
+                ),
+              ),
+            if ((profile['can_help_with'] as String?)?.isNotEmpty == true)
+              RichText(
+                text: TextSpan(style: TextStyle(fontSize: 15, height: 1.4, color: B.ink), children: [
+                  TextSpan(text: 'Can help with: ', style: TextStyle(fontWeight: FontWeight.w800, color: B.goldInk)),
+                  TextSpan(text: profile['can_help_with'] as String),
+                ]),
+              ),
+          ]),
+        ],
         if (profile['is_me'] != true) ...[
           const SizedBox(height: 12),
           FriendButton(userId: profile['id'] as String, name: profile['name'] as String),
