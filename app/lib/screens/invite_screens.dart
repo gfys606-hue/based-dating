@@ -151,7 +151,7 @@ class _InviteGateScreenState extends State<InviteGateScreen> {
               Text('${slogan}',
                   textAlign: TextAlign.center, style: B.sloganStyle.copyWith(fontSize: 30, color: Colors.white)),
               const SizedBox(height: 14),
-              Text('${appName} is invite only. Enter the code you were given by a member or at a venue.',
+              Text('${appName} is invite only. Enter the code a member gave you.',
                   textAlign: TextAlign.center, style: TextStyle(color: B.onPanelMuted, height: 1.45)),
               if (_door != null) ...[
                 const SizedBox(height: 16),
