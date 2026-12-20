@@ -12,9 +12,9 @@ p,li{color:var(--ink2)}.muted{color:var(--muted);font-size:14px}a{color:var(--ac
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:18px 0}
 ol,ul{padding-left:22px}
 h1,h2{font-weight:800;letter-spacing:-.01em}body{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important}.card{border-radius:6px !important}.btn,.btn2{border-radius:2px !important;font-weight:700 !important;letter-spacing:.1em;text-transform:uppercase}.btn{background:var(--gold) !important;color:var(--ongold) !important}.logo .dot{color:var(--gold) !important}.slogan{font-style:italic;font-weight:700;font-size:18px;color:var(--accent);margin:6px 0 0}
-</style><script src="/visit.js" defer></script></head><body><main><a class="logo" href="/"><img src="/icon-512.png" alt=""><span class="word">Based<span class="dot">.</span></span></a>
+</style><script src="/flags.js"></script><script src="/visit.js" defer></script></head><body><main><a class="logo" href="/"><img src="/icon-512.png" alt=""><span class="word">Based<span class="dot">.</span></span></a>
 <h1>Terms of Use</h1>
-<p class="muted">Last updated: November 26, 2026</p>
+<p class="muted">Last updated: December 20, 2026</p>
 <p>These terms are the agreement between you and Based ("Based", "we", "us") for using the Based app and website. By creating an account or using Based, you agree to them and to our <a href="/privacy.html">Privacy Policy</a>. If you don't agree, don't use Based. Questions: <a href="mailto:support@based-social.com">support@based-social.com</a>.</p>
 
 <h2>1. Who can join</h2>
@@ -37,7 +37,7 @@ h1,h2{font-weight:800;letter-spacing:-.01em}body{font-family:Manrope,-apple-syst
 <ol>
 <li><b>No photos of other members without asking.</b> Ask first, every time.</li>
 <li><b>What happens in the room stays in the room.</b> Don't share other people's plans, check-ins or who you saw.</li>
-<li><b>Respect the venues and their staff.</b></li>
+<li id="li-venue-staff" hidden><b>Respect the venues and their staff.</b></li>
 <li><b>Be real.</b> No fake profiles, no selling to other members, no pretending to be someone you're not.</li>
 <li><b>Keep the door closed.</b> Don't post about the app publicly. People get in through people.</li>
 </ol>
@@ -55,7 +55,7 @@ h1,h2{font-weight:800;letter-spacing:-.01em}body{font-family:Manrope,-apple-syst
 <ul>
 <li>A small slip usually gets a warning first. Serious behaviour, like violence or threats, can go straight to a conduct strike.</li>
 <li>An active conduct strike shows on your profile as "Conduct strike" for 12 months. Three active strikes and your account is paused while we review it.</li>
-<li>A venue can ask us to bar you from that venue. We review each request before anything happens.</li>
+<li id="li-venue-bar" hidden>A venue can ask us to bar you from that venue. We review each request before anything happens.</li>
 <li>We can limit, pause, suspend or remove an account, or remove content, if we believe it breaks these terms, puts anyone at risk, or exposes Based to legal harm. Where it's safe to, we'll tell you why.</li>
 <li>You can appeal a strike in the app (You → Your standing), or email us about any other decision.</li>
 </ul>
@@ -67,12 +67,12 @@ h1,h2{font-weight:800;letter-spacing:-.01em}body{font-family:Manrope,-apple-syst
 <li>Report anything that worries you in the app, and call 911 in an emergency.</li>
 </ul>
 
-<h2>6. Venues, events and links</h2>
+<h2 id="h-venues-events">6. Events and links</h2>
 <ul>
-<li>Venues ("Spots") are independent businesses. Being listed in Based doesn't mean a venue works with us, and venues set their own rules, hours, prices and age limits. You must be of legal drinking age wherever you drink.</li>
+<li id="li-venue-spots" hidden>Venues ("Spots") are independent businesses. Being listed in Based doesn't mean a venue works with us, and venues set their own rules, hours, prices and age limits. You must be of legal drinking age wherever you drink.</li>
 <li>Some events in Based are run by other people or companies. Tickets, refunds and what happens at those events are between you and the organiser.</li>
 <li>Links to other sites and services (ticket sellers, maps, music previews) are run by those companies under their own terms.</li>
-<li>We're not responsible for venues, events or services we don't run.</li>
+<li id="li-not-responsible">We're not responsible for events or services we don't run.</li>
 </ul>
 
 <h2>7. Your content</h2>
@@ -99,7 +99,7 @@ h1,h2{font-weight:800;letter-spacing:-.01em}body{font-family:Manrope,-apple-syst
 <p>Based is provided "as is" and "as available". To the fullest extent the law allows, we make no promises that it will always work, be error-free or secure, or that you'll meet anyone or like the people you meet.</p>
 
 <h2>11. Limits on our liability</h2>
-<p>To the fullest extent the law allows, Based won't be liable for indirect, incidental, special or punitive damages, lost profits or lost data, or for anything another member, venue or event organiser does, online or in person. Our total liability for any claim about Based is limited to the greater of what you paid us in the 12 months before the claim, or CA$100. Nothing in these terms limits liability that can't legally be limited, or rights you have under consumer protection law.</p>
+<p>To the fullest extent the law allows, Based won't be liable for indirect, incidental, special or punitive damages, lost profits or lost data, or for anything <span id="liability-who">another member or event organiser</span> does, online or in person. Our total liability for any claim about Based is limited to the greater of what you paid us in the 12 months before the claim, or CA$100. Nothing in these terms limits liability that can't legally be limited, or rights you have under consumer protection law.</p>
 
 <h2>12. Your responsibility to us</h2>
 <p>If you break these terms or the law, and someone makes a claim against Based because of it, you agree to cover our reasonable losses and costs, including legal fees, to the extent the law allows.</p>
@@ -115,4 +115,19 @@ h1,h2{font-weight:800;letter-spacing:-.01em}body{font-family:Manrope,-apple-syst
 
 <h2>16. Everything else</h2>
 <p>These terms and the Privacy Policy are the whole agreement between you and Based. If part of these terms can't be enforced, the rest still applies. If we don't enforce something right away, we can still enforce it later. You can't transfer these terms to anyone else; we can transfer them if Based is reorganised or sold.</p>
-</main></body></html>
+</main>
+<script>
+if (window.VENUES_ENABLED) {
+  ['li-venue-staff', 'li-venue-bar', 'li-venue-spots'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.hidden = false;
+  });
+  var h = document.getElementById('h-venues-events');
+  if (h) h.textContent = '6. Venues, events and links';
+  var nr = document.getElementById('li-not-responsible');
+  if (nr) nr.textContent = "We're not responsible for venues, events or services we don't run.";
+  var lw = document.getElementById('liability-who');
+  if (lw) lw.textContent = 'another member, venue or event organiser';
+}
+</script>
+</body></html>

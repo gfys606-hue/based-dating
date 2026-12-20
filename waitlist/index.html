@@ -117,6 +117,7 @@
     .lede { font-size: 18px; }
   }
 </style>
+<script src="/flags.js"></script>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="#">Based<span>.</span></a></div></header>
@@ -147,7 +148,7 @@
           </div>
 
           <label class="field" for="ref">Invite or reference code</label>
-          <input id="ref" name="ref" type="text" autocomplete="off" required placeholder="From a member">
+          <input id="ref" name="ref" type="text" autocomplete="off" required placeholder="From a member" data-off-placeholder="From a member" data-on-placeholder="From a member or a venue">
 
           <label class="check"><input type="checkbox" id="adult" required> I'm 18 or older.</label>
 
@@ -255,6 +256,10 @@
     }
   });
 })();
+if (window.VENUES_ENABLED) {
+  var refEl = document.getElementById('ref');
+  if (refEl) refEl.placeholder = refEl.dataset.onPlaceholder;
+}
 </script>
 </body>
 </html>

@@ -151,7 +151,7 @@ class _InviteGateScreenState extends State<InviteGateScreen> {
               Text('${slogan}',
                   textAlign: TextAlign.center, style: B.sloganStyle.copyWith(fontSize: 30, color: Colors.white)),
               const SizedBox(height: 14),
-              Text('${appName} is invite only. Enter the code a member gave you.',
+              Text('${appName} is invite only. Enter the code you were given by a member${kVenuesEnabled ? ' or at a venue' : ''}.',
                   textAlign: TextAlign.center, style: TextStyle(color: B.onPanelMuted, height: 1.45)),
               if (_door != null) ...[
                 const SizedBox(height: 16),
@@ -575,7 +575,7 @@ class _AdminDoorScreenState extends State<AdminDoorScreen> {
                   child: TextField(
                     controller: age,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(labelText: 'Drinking age', helperText: 'Bars and venue promos'),
+                    decoration: InputDecoration(labelText: 'Drinking age', helperText: kVenuesEnabled ? 'Bars and venue promos' : 'For bars and age-gated content'),
                   ),
                 ),
               ]),
@@ -712,8 +712,10 @@ class _AdminDoorScreenState extends State<AdminDoorScreen> {
                     _load();
                   },
           ),
-          const SizedBox(height: 10),
-          FilledButton.icon(onPressed: _newBatch, icon: const Icon(Icons.add), label: const Text('NEW VENUE CODES')),
+          if (kVenuesEnabled) ...[
+            const SizedBox(height: 10),
+            FilledButton.icon(onPressed: _newBatch, icon: const Icon(Icons.add), label: const Text('NEW VENUE CODES')),
+          ],
           const SizedBox(height: 8),
           OutlinedButton.icon(
             onPressed: () => showModalBottomSheet(context: context, isScrollControlled: true, builder: (_) => const _TopicsSheet()),

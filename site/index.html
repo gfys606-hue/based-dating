@@ -177,6 +177,7 @@ footer a{color:var(--muted)}
 @media(max-width:900px){.herobody{grid-template-columns:1fr;gap:36px;padding:28px 0 56px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr;gap:28px}}
 @media(max-width:600px){.wrap{padding:0 16px}.grid,.steps{grid-template-columns:1fr}section{padding:52px 0}.card{padding:22px 18px}nav a:not(.open){display:none}.hero{padding:48px 0 0}}
 </style>
+<script src="/flags.js"></script>
 <script src="/visit.js" defer></script></head>
 <body>
 <header><div class="wrap">
@@ -219,7 +220,7 @@ footer a{color:var(--muted)}
       <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Posts worth reading</h3><p>Topics from startups to Stoicism, or start your own. Useful posts reach more people; noise and rage-bait don't.</p></div>
       <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M14.5 19c.3-2 1.7-3.6 3.5-3.9 1.8.3 3.2 1.9 3.5 3.9"/></svg></div><h3>Groups and circles</h3><p>Join or start circles for what you're interested in: run clubs, founders, book clubs, hockey.</p></div>
       <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 9.5h16M8 3v4M16 3v4"/></svg></div><h3>What's happening</h3><p>See what's going on in your city, who's going, and RSVP to let your friends know you'll be there.</p></div>
-      <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div><h3>Places worth going</h3><p>See what spots people are into, who's around, and even start a poll for a music playlist.</p></div>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div><h3>Places worth going</h3><p id="places-copy">See what spots people are into, who's around, and even start a poll for a music playlist.</p></div>
       <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M2.6 19c.5-3.4 3.2-6 6.4-6s5.9 2.6 6.4 6"/><path d="M16.5 4.8a3.2 3.2 0 0 1 0 6.2M19 19c-.4-2.6-1.8-4.7-3.8-5.7"/></svg></div><h3>Friends, not followers</h3><p>No follower counts or popularity scores. Find people near you who share your interests and say hi.</p></div>
       <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7.5-4.6-9.8-9.1C.8 7.6 2.3 4.4 5.4 4c2-.3 3.6.7 4.9 2.3h3.4C15 4.7 16.6 3.7 18.6 4c3.1.4 4.6 3.6 3.2 6.9C19.5 15.4 12 20 12 20z"/></svg></div><h3>Dating, if you want it</h3><p>Switch it on and get a short daily list of people you actually have things in common with.</p></div>
     </div>
@@ -293,6 +294,12 @@ footer a{color:var(--muted)}
   var $ = function (id) { return document.getElementById(id); };
   $('yr').textContent = new Date().getFullYear();
 })();
+</script>
+<script>
+if (window.VENUES_ENABLED) {
+  var pc = document.getElementById('places-copy');
+  if (pc) pc.textContent = "Check in at partner venues, see who's there, and even start a poll for a music playlist.";
+}
 </script>
 </body>
 </html>

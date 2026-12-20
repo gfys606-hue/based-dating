@@ -94,6 +94,7 @@ footer a{color:var(--muted);margin-right:16px}
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding:40px 0 56px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.wrap{padding:0 16px}.grid,.steps{grid-template-columns:1fr}section{padding:56px 0}.card{padding:22px 18px}nav a:not(.open){display:none}}
 </style>
+<script src="/flags.js"></script>
 <script src="/visit.js" defer></script></head>
 <body>
 <header><div class="wrap">
@@ -117,7 +118,7 @@ footer a{color:var(--muted);margin-right:16px}
     <div class="grid">
       <div class="item"><div class="k">Feed</div><h3>Local posts worth reading</h3><p>Calgary founders, trades, hikers and thinkers posting about what they know. Useful posts travel further.</p></div>
       <div class="item"><div class="k">Herd</div><h3>Groups and plans</h3><p>Circles for hiking, business, run clubs, philosophy, hockey and more. Make plans with people who are in.</p></div>
-      <div class="item"><div class="k">Out</div><h3>Spots and events</h3><p>See the spots people are into, who's around, and find what's on this week. Dating is built in too, if you want it.</p></div>
+      <div class="item"><div class="k">Out</div><h3>Spots and events</h3><p id="out-copy">See the spots people are into, who's around, and find what's on this week. Dating is built in too, if you want it.</p></div>
     </div>
   </div>
 </section>
@@ -132,6 +133,12 @@ fetch('https://dzfnetcoyxjyjtmorfgk.supabase.co/rest/v1/rpc/waitlist_cities',{me
    var c=(rows||[]).find(function(x){return x.slug==='calgary'});
    if(c&&c.cap){document.getElementById('seats').textContent='Calgary is capped at '+c.cap.toLocaleString()+' members. Sign up with your email right in the app — no waitlist, no invite code needed.';}
  }).catch(function(){});
+</script>
+<script>
+if (window.VENUES_ENABLED) {
+  var oc = document.getElementById('out-copy');
+  if (oc) oc.textContent = "Check in at partner venues, see who's there, and find what's on this week. Dating is built in too, if you want it.";
+}
 </script>
 </body>
 </html>
