@@ -1,0 +1,37 @@
+# Sends the single oldest IG Scout candidate Dane has approved (status = 'approved' in
+# ig_scout_candidates). Approval always happens by hand in the Supabase Table Editor — this
+# workflow never approves anything itself, only sends what's already been approved.
+# One-time setup: see ig-agent/DEPLOY.md.
+name: IG Scout — send approved DM
+
+on:
+  schedule:
+    - cron: "0 */2 * * *" # every 2 hours
+  workflow_dispatch: {}
+
+defaults:
+  run:
+    working-directory: ig-agent
+
+jobs:
+  send-dm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Send next approved DM
+        run: npm run send-dm
+        env:
+          SUPABASE_URL: https://dzfnetcoyxjyjtmorfgk.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

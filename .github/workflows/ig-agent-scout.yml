@@ -1,0 +1,45 @@
+# Instagram equivalent of Based Scout (see x-agent-scout.yml): scores fit for people
+# commenting on Based's own IG posts, posts a short public reply for strong-fit comments
+# (capped per run), and separately scores anyone who has already DMed Based first. It never
+# sends a DM itself — see ig-agent-send-dm.yml, which only acts on rows Dane has approved in
+# the Supabase Table Editor.
+# One-time setup: see ig-agent/DEPLOY.md.
+name: IG Scout — find candidates
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # every 6 hours
+  workflow_dispatch: {}
+
+defaults:
+  run:
+    working-directory: ig-agent
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Find and score candidates
+        run: npm run scout
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SUPABASE_URL: https://dzfnetcoyxjyjtmorfgk.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_BUSINESS_ID: ${{ secrets.IG_BUSINESS_ID }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+          MODEL: ${{ vars.X_AGENT_MODEL }}
+          SCOUT_MEDIA_LOOKBACK: ${{ vars.IG_SCOUT_MEDIA_LOOKBACK }}
+          SCOUT_LOOKBACK_HOURS: ${{ vars.IG_SCOUT_LOOKBACK_HOURS }}
+          SCOUT_MIN_SCORE_TO_REPLY: ${{ vars.SCOUT_MIN_SCORE_TO_REPLY }}
+          SCOUT_MAX_REPLIES_PER_RUN: ${{ vars.SCOUT_MAX_REPLIES_PER_RUN }}
+          SCOUT_MAX_CONVERSATIONS_PER_RUN: ${{ vars.IG_SCOUT_MAX_CONVERSATIONS_PER_RUN }}
