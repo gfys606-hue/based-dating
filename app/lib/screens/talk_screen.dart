@@ -82,7 +82,9 @@ class _TalkScreenState extends State<TalkScreen> {
         future: _data,
         builder: (context, snap) {
           final matches = snap.data?[0] ?? [];
-          final friends = snap.data?[1] ?? [];
+          // Talk is an inbox of actual conversations, not the whole friends list (that's the
+          // Friends screen) — only include a friend here once a message has gone either way.
+          final friends = (snap.data?[1] ?? []).where((f) => f['last_message'] != null).toList();
           final needCall = matches.where((m) => m['call_done'] != true).toList()
             ..sort((a, b) => hoursLeft(a).compareTo(hoursLeft(b)));
           final convos = <_Convo>[
