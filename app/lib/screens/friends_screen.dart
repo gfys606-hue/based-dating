@@ -296,6 +296,8 @@ class FriendChatScreen extends StatelessWidget {
         stream: FriendsApi.messages(friend['friendship_id'] as String),
         onSend: (b) => FriendsApi.send(friend['friendship_id'] as String, b),
         hint: 'Message ${friend['name']}',
+        showReceipts: true,
+        onMarkRead: () => FriendsApi.markRead(friend['friendship_id'] as String),
       ),
     );
   }

@@ -8,12 +8,26 @@ import '../theme.dart';
 /// Live group or 1:1 chat used by Circles and Market.
 /// [names] maps user id -> first name for showing who said what in groups.
 class LiveChat extends StatefulWidget {
-  const LiveChat({super.key, required this.stream, required this.onSend, this.names = const {}, this.showNames = false, this.hint = 'Message'});
+  const LiveChat({
+    super.key,
+    required this.stream,
+    required this.onSend,
+    this.names = const {},
+    this.showNames = false,
+    this.hint = 'Message',
+    this.showReceipts = false,
+    this.onMarkRead,
+  });
   final Stream<List<Map<String, dynamic>>> stream;
   final Future<void> Function(String body) onSend;
   final Map<String, String> names;
   final bool showNames;
   final String hint;
+  /// 1:1 threads only (e.g. friend chat) — shows "Sent"/"Read" under your last message.
+  /// Not meant for group chats (Circles, Market, Pitches, Plans): a single read_at can't
+  /// represent "read by whom" once more than one other person is in the thread.
+  final bool showReceipts;
+  final Future<void> Function()? onMarkRead;
   @override
   State<LiveChat> createState() => _LiveChatState();
 }
@@ -22,6 +36,7 @@ class _LiveChatState extends State<LiveChat> {
   final _text = TextEditingController();
   late final Stream<List<Map<String, dynamic>>> _stream = widget.stream;
   bool _sending = false;
+  int _readUpTo = 0; // how many of their messages we've marked read
 
   Future<void> _send() async {
     final t = _text.text.trim();
@@ -54,19 +69,31 @@ class _LiveChatState extends State<LiveChat> {
         child: StreamBuilder<List<Map<String, dynamic>>>(
           stream: _stream,
           builder: (context, snap) {
-            final msgs = (snap.data ?? const []).reversed.toList();
+            final msgs = (snap.data ?? const []).reversed.toList(); // newest first
+            if (widget.showReceipts) {
+              final theirs = msgs.where((x) => x['sender_id'] != Api.me).length;
+              if (theirs > _readUpTo) {
+                _readUpTo = theirs;
+                widget.onMarkRead?.call().catchError((_) {});
+              }
+            }
             if (snap.connectionState == ConnectionState.waiting && msgs.isEmpty) {
               return const Center(child: CircularProgressIndicator());
             }
             if (msgs.isEmpty) {
               return Center(child: Text('No messages yet. Say hi.', style: TextStyle(color: B.muted)));
             }
-            return ListView.builder(
-              reverse: true,
-              padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-              itemCount: msgs.length,
-              itemBuilder: (context, i) => _bubble(msgs[i], i + 1 < msgs.length ? msgs[i + 1] : null),
-            );
+            return Column(children: [
+              Expanded(
+                child: ListView.builder(
+                  reverse: true,
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                  itemCount: msgs.length,
+                  itemBuilder: (context, i) => _bubble(msgs[i], i + 1 < msgs.length ? msgs[i + 1] : null),
+                ),
+              ),
+              if (widget.showReceipts) _receipt(msgs),
+            ]);
           },
         ),
       ),
@@ -95,6 +122,20 @@ class _LiveChatState extends State<LiveChat> {
         ),
       ),
     ]);
+  }
+
+  /// "Sent" / "Read" under your own last message, newest-first [msgs].
+  Widget _receipt(List<Map<String, dynamic>> msgs) {
+    final mine = msgs.where((x) => x['sender_id'] == Api.me);
+    if (mine.isEmpty) return const SizedBox.shrink();
+    final read = mine.first['read_at'] != null;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 0, 18, 6),
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: Text(read ? 'Read' : 'Sent', style: TextStyle(color: B.muted, fontSize: 11.5)),
+      ),
+    );
   }
 
   Widget _bubble(Map<String, dynamic> m, Map<String, dynamic>? older) {

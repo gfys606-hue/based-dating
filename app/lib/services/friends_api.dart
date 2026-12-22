@@ -64,4 +64,8 @@ class FriendsApi {
 
   static Future<void> send(String friendshipId, String body) =>
       _db.from('friend_messages').insert({'friendship_id': friendshipId, 'sender_id': Api.me, 'body': body});
+
+  /// Marks the other person's messages in this thread as read (Sent/Read receipts).
+  static Future<void> markRead(String friendshipId) =>
+      _db.rpc('mark_friend_read', params: {'p_friendship': friendshipId});
 }
