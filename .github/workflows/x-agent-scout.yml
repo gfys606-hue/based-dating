@@ -1,0 +1,43 @@
+# Based Scout: looks for potential new members in recent X mentions, scores fit, drafts an
+# invite DM, and (for strong-fit candidates only, capped per run) posts a short public reply.
+# It never sends a DM itself — see x-agent-send-dm.yml for that, which only acts on rows Dane
+# has approved in the Supabase Table Editor.
+# One-time setup: see x-agent/DEPLOY.md.
+name: Based Scout — find candidates
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # every 6 hours
+  workflow_dispatch: {}
+
+defaults:
+  run:
+    working-directory: x-agent
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Find and score candidates
+        run: npm run scout
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SUPABASE_URL: https://dzfnetcoyxjyjtmorfgk.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_KEY_SECRET: ${{ secrets.X_API_KEY_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          MODEL: ${{ vars.X_AGENT_MODEL }}
+          SCOUT_LOOKBACK_HOURS: ${{ vars.SCOUT_LOOKBACK_HOURS }}
+          SCOUT_MIN_SCORE_TO_REPLY: ${{ vars.SCOUT_MIN_SCORE_TO_REPLY }}
+          SCOUT_MAX_REPLIES_PER_RUN: ${{ vars.SCOUT_MAX_REPLIES_PER_RUN }}

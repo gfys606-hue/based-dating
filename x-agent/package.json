@@ -7,6 +7,8 @@
     "generate": "tsx src/generate.ts",
     "publish": "tsx src/publish.ts",
     "track-engagement": "tsx src/track-engagement.ts",
+    "scout": "tsx src/scout.ts",
+    "send-dm": "tsx src/send-dm.ts",
     "agent": "tsx src/agent.ts",
     "db:setup": "echo 'Run supabase/schema.sql in your Supabase SQL editor'"
   },
