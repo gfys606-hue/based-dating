@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Based in Calgary · The members-only social network for YYC</title>
-<meta name="description" content="Based is opening in Calgary: a members-only social network for YYC with local posts, groups, events and places worth showing up for. Real, verified people. Limited spots, 18+. Sign up today.">
+<title>Based in Calgary · A private network for people building something</title>
+<meta name="description" content="Based is a private network for people in Calgary who are making something: local posts, groups, events and the spots members like. Free for now, 18+.">
 <link rel="canonical" href="https://based-social.com/calgary/">
 <meta name="theme-color" content="#0D0906">
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://based-social.com/calgary/">
 <meta property="og:title" content="Based in Calgary">
-<meta property="og:description" content="The members-only social network for YYC: posts, groups, events and the best spots. Sign up today.">
+<meta property="og:description" content="Based is a private network for people in Calgary who are making something: local posts, groups, events and the spots members like. Free for now, 18+.">
 <meta property="og:image" content="https://based-social.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -24,121 +24,97 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0D0906;--bg2:#171009;--card:#191209;--line:#2C2015;--ink:#F3EADA;--ink2:#CBB89C;--muted:#8C7A62;--gold:#D9A84E;--ongold:#1C1009;--ok:#8DBA6C;--bad:#E07A5F;--bright:#FFF6E9;
-  --metal:linear-gradient(150deg,#FFF6E9 0%,#F5DDB0 10%,#EBAF63 26%,#D4924B 42%,#A9672E 56%,#6B3F1C 66%,#C27A3C 82%,#FFF6E9 94%,#B9833F 100%);
-  --metal-edge:linear-gradient(135deg,#6B3F1C,#FFF6E9 45%,#6B3F1C 100%)}
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--ground:#0D0906;--block:#1D150D;--seam:#2E2318;--ink:#F6F0E4;--sand:#C3B39B;--bronze:#E9A15B;--on-bronze:#1A0D05}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:var(--gold)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-weight:800;letter-spacing:-.01em}
-header{padding:22px 0;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;text-decoration:none;color:var(--ink);line-height:1}.logo img{width:30px;height:30px;display:block}.logo .dot{color:var(--gold)}
-nav a{color:var(--ink2);text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-left:18px}
-nav a.open{color:var(--ongold);background:var(--metal);padding:10px 14px;border-radius:3px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 16px -8px rgba(0,0,0,.4)}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;padding:64px 0 80px;
-  background:radial-gradient(ellipse 60% 70% at 30% 40%,rgba(217,168,78,.10),transparent 70%)}
-.slogan{font-style:italic;font-weight:700;color:var(--gold);font-size:20px;margin:0 0 10px}
-h1{font-size:clamp(38px,5.6vw,66px);line-height:1.04;margin:0 0 20px;font-weight:800}
-.lede{font-size:19px;color:var(--ink2);max-width:36ch;margin:0 0 26px}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn,.btn2{position:relative;isolation:isolate;overflow:hidden;display:inline-block;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:15px 22px;border-radius:2px;transition:transform .25s ease,box-shadow .25s ease,filter .2s ease}
-.btn{background:var(--metal);color:var(--ongold);text-shadow:0 1px 0 rgba(255,255,255,.3);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -3px 8px rgba(0,0,0,.35) inset,0 14px 26px -10px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.25)}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.btn:active{transform:translateY(1px) scale(.99);filter:brightness(.92);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 -1px 4px rgba(0,0,0,.4) inset,0 4px 10px -6px rgba(0,0,0,.6)}
-.btn::after{content:"";position:absolute;inset:-50% -70%;z-index:1;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%);transform:translateX(-130%);transition:transform .8s ease}
-.btn:hover::after{transform:translateX(70%)}
-.btn2{color:var(--ink);background:var(--bg2);border:1px solid transparent;background-image:linear-gradient(var(--bg2),var(--bg2)),var(--metal-edge);background-origin:border-box;background-clip:padding-box,border-box}
-.btn2:hover{transform:translateY(-2px)}
-.card{background:var(--card);border-radius:4px;padding:28px;border:1px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--metal-edge);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 24px 50px -30px rgba(0,0,0,.5)}
-.card h2{font-size:26px;margin:0 0 4px;font-weight:800}.card .sub{margin:0 0 18px;color:var(--ink2);font-size:15px}
-label.f{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;margin:14px 0 6px;color:var(--ink2)}
-input[type=email],input[type=text],select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:2px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink)}
-input:focus,select:focus{outline:none;border-color:var(--gold)}
-.check{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:14px;color:var(--ink2)}
-.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold)}
-button{position:relative;isolation:isolate;overflow:hidden;width:100%;margin-top:18px;font:inherit;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:16px;border:0;border-radius:2px;background:var(--metal);color:var(--ongold);cursor:pointer;text-shadow:0 1px 0 rgba(255,255,255,.3);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -3px 8px rgba(0,0,0,.35) inset,0 14px 26px -10px rgba(0,0,0,.5);transition:transform .2s ease,filter .2s ease}
-button:hover:not([disabled]){transform:translateY(-1px);filter:brightness(1.05)}
-button:active:not([disabled]){transform:translateY(1px) scale(.99);filter:brightness(.92)}
-button[disabled]{opacity:.6;cursor:default}
-.msg{margin-top:12px;font-size:15px;min-height:1.4em}.msg.err{color:var(--bad)}
-.fine{font-size:12.5px;color:var(--muted);margin:12px 0 0}
-.done{text-align:center;padding:24px 4px}.done .big{font-size:34px;margin:4px 0}
-.hidden{display:none}
-section{padding:80px 0;border-top:1px solid var(--line)}
-section h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 12px;font-weight:800}
-.intro{color:var(--ink2);max-width:60ch;margin:0 0 36px;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.item{border:1px solid var(--line);border-radius:4px;padding:22px;background:var(--bg2)}
-.item .k{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.item h3{font-size:19px;margin:6px 0 6px;font-weight:800}.item p{margin:0;color:var(--ink2);font-size:15.5px}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0;list-style:none}
-.steps li{border-top:2px solid var(--gold);padding-top:14px;color:var(--ink2);font-size:15.5px}
-.steps li b{display:block;color:var(--ink);font-size:20px;font-weight:800;margin-bottom:4px}
-.steps li:before{counter-increment:s;content:"0" counter(s);color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.14em}
-.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.topics span{border:1px solid var(--line);padding:6px 12px;border-radius:2px;font-size:14px;color:var(--ink2)}
-details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{cursor:pointer;font-size:19px;font-weight:800;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";float:right;color:var(--gold)}details[open] summary:after{content:"–"}
-details p{color:var(--ink2);margin:8px 0 0;max-width:70ch}
-.cta{text-align:center}
-footer{border-top:1px solid var(--line);padding:28px 0 44px;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:var(--muted);margin-right:16px}
-@media(max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding:40px 0 56px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.wrap{padding:0 16px}.grid,.steps{grid-template-columns:1fr}section{padding:56px 0}.card{padding:22px 18px}nav a:not(.open){display:none}}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--ground);color:var(--ink);font:500 17px/1.6 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration-color:var(--bronze);text-underline-offset:.22em}
+a:focus-visible{outline:3px solid var(--bronze);outline-offset:4px;border-radius:4px}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,56px);line-height:1.04}
+h3{font-size:clamp(22px,2vw,26px);line-height:1.15;letter-spacing:-.022em}
+p{margin:0}
+.wrap{width:min(1200px,100%);margin-inline:auto;padding-inline:24px}
+.cta{display:inline-block;background:var(--bronze);color:var(--on-bronze);font-weight:800;letter-spacing:-.01em;text-decoration:none;border-radius:999px;white-space:nowrap;transition:background-color .15s}
+.cta:hover{background:#F3B477}
+
+header{position:sticky;top:0;z-index:10;background:var(--ground)}
+header .wrap{display:flex;align-items:center;gap:clamp(16px,2.6vw,32px);height:72px}
+.word{font-size:25px;font-weight:800;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.word span{color:var(--bronze)}
+header a:not(.word,.cta){font-size:16px;font-weight:600;color:var(--sand);text-decoration:none}
+header a:not(.word,.cta):hover{color:var(--ink)}
+
+h1{font-size:clamp(45px,6.6vw,92px);line-height:.98;letter-spacing:-.045em}
+.lede{font-size:clamp(18px,1.5vw,20px);color:var(--sand);max-width:33em;margin-top:14px}
+.hero{padding-top:clamp(40px,7vw,104px);padding-bottom:clamp(80px,10vw,144px)}
+h1+.lede{margin-top:24px}
+.lede+.lede{margin-top:10px}
+.about{max-width:36em;color:var(--sand);margin-top:16px}
+.hero .cta{font-size:19px;padding:17px 30px;margin-top:clamp(28px,3vw,40px)}
+.blocks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:clamp(28px,3.4vw,44px)}
+.blocks>div{grid-column:span 4;background:var(--block);padding:clamp(24px,2.6vw,36px)}
+.blocks p{color:var(--sand);margin-top:10px;max-width:34em}
+footer{margin-top:clamp(88px,11vw,152px);border-top:1px solid var(--seam);color:var(--sand);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:28px;padding-bottom:40px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer .wrap>span{margin-left:auto}
+
+@media(max-width:860px){
+  .blocks>div{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .wrap{padding-inline:20px}
+  header .wrap{height:64px;gap:16px}
+  footer .wrap>span{margin-left:0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <script src="/flags.js"></script>
-<script src="/visit.js" defer></script></head>
+<script src="/visit.js" defer></script>
+</head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="/"><img src="/icon-512.png" alt=""><span class="word">Based<span class="dot">.</span></span></a>
-  <nav><a href="/#faq">FAQ</a><a class="open" href="/app/">Sign in</a></nav>
+  <a class="word" href="/">Based<span>.</span></a>
+  <a href="/app/">Sign in</a>
 </div></header>
+
 <main>
-<div class="wrap hero" style="grid-template-columns:1fr">
-  <div>
-    <p class="slogan">Calgary · Alberta</p>
-    <h1>Based is opening in Calgary.</h1>
-    <p class="lede" style="max-width:52ch">A members-only social network for YYC: what Calgarians are talking about, groups for what you're into, events this week, and places worth showing up for.</p>
-    <p class="lede" style="max-width:52ch" id="seats">Calgary has a set number of member spots. Sign up with your email right in the app &mdash; no waitlist, no invite code needed.</p>
-    <div class="btns"><a class="btn" href="/app/">Sign up</a><a class="btn2" href="/test/">Get the Android app</a></div>
-  </div>
+<div class="wrap hero">
+  <h1>Calgary is open.</h1>
+  <p class="lede">Based is a private network for people here who are making something.</p>
+  <p class="lede" id="seats">The city has a set number of member spots.</p>
+  <a class="cta" href="/app/">Create your profile</a>
 </div>
-<section>
-  <div class="wrap">
-    <h2>A social network that feels like Calgary</h2>
-    <p class="intro">Calgary is a city where people meet through friends, at the climbing gym, on a patio on 17th Ave, at a Flames game. Based is built for that: local conversation, groups and events that get you out, and the places you already go.</p>
-    <div class="grid">
-      <div class="item"><div class="k">Feed</div><h3>Local posts worth reading</h3><p>Calgary founders, trades, hikers and thinkers posting about what they know. Useful posts travel further.</p></div>
-      <div class="item"><div class="k">Herd</div><h3>Groups and plans</h3><p>Circles for hiking, business, run clubs, philosophy, hockey and more. Make plans with people who are in.</p></div>
-      <div class="item"><div class="k">Out</div><h3>Spots and events</h3><p id="out-copy">See the spots people are into, who's around, and find what's on this week. Dating is built in too, if you want it.</p></div>
-    </div>
+
+<section class="wrap">
+  <h2>It works the way the city does</h2>
+  <p class="about">People here meet through friends, at the climbing gym, on a 17th Ave patio, at a Flames game. This gives you more ways in.</p>
+  <div class="blocks">
+    <div><h3>Local posts</h3><p>Founders, trades, hikers and thinkers writing about what they know.</p></div>
+    <div><h3>Groups</h3><p>Business, philosophy, run clubs, hockey. Find one and make plans with whoever’s in.</p></div>
+    <div><h3>Events and spots</h3><p id="out-copy">See what’s on this week and where other members like to go.</p></div>
   </div>
 </section>
 </main>
+
 <footer><div class="wrap">
-  <span>© 2026 Based · Calgary, Alberta · 18+ only</span>
-  <span><a href="/">Home</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:support@based-social.com">support@based-social.com</a></span>
+  <a href="mailto:support@based-social.com">support@based-social.com</a>
+  <a href="/">Home</a>
+  <a href="/privacy.html">Privacy</a>
+  <a href="/terms.html">Terms</a>
+  <span>© <span id="yr">2026</span> Based. 18+ only.</span>
 </div></footer>
+
 <script>
+document.getElementById('yr').textContent = new Date().getFullYear();
 fetch('https://dzfnetcoyxjyjtmorfgk.supabase.co/rest/v1/rpc/waitlist_cities',{method:'POST',headers:{apikey:'sb_publishable_6LwInbn32Vkcz5LbX5O6Bg_-id7TuFQ','Content-Type':'application/json'},body:'{}'})
- .then(function(r){return r.json()}).then(function(rows){
-   var c=(rows||[]).find(function(x){return x.slug==='calgary'});
-   if(c&&c.cap){document.getElementById('seats').textContent='Calgary is capped at '+c.cap.toLocaleString()+' members. Sign up with your email right in the app — no waitlist, no invite code needed.';}
- }).catch(function(){});
-</script>
-<script>
-if (window.VENUES_ENABLED) {
-  var oc = document.getElementById('out-copy');
-  if (oc) oc.textContent = "Check in at partner venues, see who's there, and find what's on this week. Dating is built in too, if you want it.";
-}
+  .then(function(r){return r.json()}).then(function(rows){
+    var c=(rows||[]).find(function(x){return x.slug==='calgary'});
+    if(c&&c.cap){document.getElementById('seats').textContent='The city is capped at '+c.cap.toLocaleString()+' members.';}
+  }).catch(function(){});
+if (window.VENUES_ENABLED) document.getElementById('out-copy').textContent = 'Check in at partner venues, see who’s there, and find what’s on this week.';
 </script>
 </body>
 </html>
