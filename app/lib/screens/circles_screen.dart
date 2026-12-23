@@ -149,7 +149,7 @@ class _CirclesScreenState extends State<CirclesScreen> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(inv['name'] as String, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-                Text('${inv['members']} ${inv['members'] == 1 ? 'member' : 'members'}${inv['topic'] == null ? '' : ' · ${inv['topic']}'}',
+                Text('${inv['topic'] ?? 'You\'re invited'}',
                     style: TextStyle(color: B.muted, fontSize: 13)),
               ]),
             ),
@@ -193,14 +193,14 @@ class _CirclesScreenState extends State<CirclesScreen> {
               height: 48,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: B.accentSoft, borderRadius: BorderRadius.circular(3)),
-              child: Text('${c['member_count'] ?? ''}', style: B.heading(18).copyWith(color: B.accent)),
+              child: Icon(Icons.groups, color: B.accent),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(c['name'] as String, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                 const SizedBox(height: 2),
-                Text(last ?? '${c['member_count']} members · say hi',
+                Text(last ?? 'Say hi',
                     maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: B.muted, fontSize: 13)),
               ]),
             ),

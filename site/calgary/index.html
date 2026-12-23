@@ -50,7 +50,6 @@ h1{font-size:clamp(45px,6.6vw,92px);line-height:.98;letter-spacing:-.045em}
 .lede{font-size:clamp(18px,1.5vw,20px);color:var(--sand);max-width:33em;margin-top:14px}
 .hero{padding-top:clamp(40px,7vw,104px);padding-bottom:clamp(80px,10vw,144px)}
 h1+.lede{margin-top:24px}
-.lede+.lede{margin-top:10px}
 .about{max-width:36em;color:var(--sand);margin-top:16px}
 .hero .cta{font-size:19px;padding:17px 30px;margin-top:clamp(28px,3vw,40px)}
 .blocks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:clamp(28px,3.4vw,44px)}
@@ -84,7 +83,6 @@ footer .wrap>span{margin-left:auto}
 <div class="wrap hero">
   <h1>Calgary is open.</h1>
   <p class="lede">Based is a private network for people here who are making something.</p>
-  <p class="lede" id="seats">The city has a set number of member spots.</p>
   <a class="cta" href="/app/">Create your profile</a>
 </div>
 
@@ -109,11 +107,6 @@ footer .wrap>span{margin-left:auto}
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
-fetch('https://dzfnetcoyxjyjtmorfgk.supabase.co/rest/v1/rpc/waitlist_cities',{method:'POST',headers:{apikey:'sb_publishable_6LwInbn32Vkcz5LbX5O6Bg_-id7TuFQ','Content-Type':'application/json'},body:'{}'})
-  .then(function(r){return r.json()}).then(function(rows){
-    var c=(rows||[]).find(function(x){return x.slug==='calgary'});
-    if(c&&c.cap){document.getElementById('seats').textContent='The city is capped at '+c.cap.toLocaleString()+' members.';}
-  }).catch(function(){});
 if (window.VENUES_ENABLED) document.getElementById('out-copy').textContent = 'Check in at partner venues, see who’s there, and find what’s on this week.';
 </script>
 </body>

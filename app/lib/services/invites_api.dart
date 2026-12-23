@@ -22,7 +22,7 @@ class InvitesApi {
       _map(await _db.rpc('join_waitlist', params: {'p_email': email, 'p_name': name, 'p_note': note, 'p_city': city}));
 
   // ---------- the public waitlist on the website (supabase/migrations/20261021000040_waitlist_site.sql) ----------
-  /// Open cities for the picker: [{slug, name, region, cap, members}]. Works signed out.
+  /// Open cities for the picker: [{slug, name, region, open}]. Works signed out.
   static Future<List<Map<String, dynamic>>> waitlistCities() async => _rows(await _db.rpc('waitlist_cities'));
 
   /// No account needed. Never returns a place in line.
@@ -33,7 +33,7 @@ class InvitesApi {
   static Future<List<Map<String, dynamic>>> cityDemand() async => _rows(await _db.rpc('admin_city_demand'));
 
   /// The city's door (supabase/migrations/20261019000034_city_caps.sql). Works before signing in.
-  /// {slug, name, cap, members, spots_left, waiting, my_status, my_position, my_vouched}
+  /// {slug, name, region, open, my_status, my_vouched}. No member numbers: those are admin only.
   static Future<Map<String, dynamic>?> cityDoor([String? city]) async {
     final r = await _db.rpc('city_door', params: {'p_city': city});
     return r == null ? null : Map<String, dynamic>.from(r as Map);

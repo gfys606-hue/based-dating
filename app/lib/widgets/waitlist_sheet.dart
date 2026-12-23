@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../services/invites_api.dart';
 import '../theme.dart';
@@ -72,7 +71,6 @@ class _WaitlistSheetState extends State<_WaitlistSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final n = NumberFormat.decimalPattern();
     final done = _done;
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.of(context).viewInsets.bottom),
@@ -97,7 +95,7 @@ class _WaitlistSheetState extends State<_WaitlistSheet> {
             : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Text('Join the waitlist', style: B.heading(26)),
                 const SizedBox(height: 4),
-                Text('Every city has a member cap. Spots open in drops; members\' references go first.',
+                Text('We\'ll email you when you\'re in. Members\' references go first.',
                     style: TextStyle(color: B.muted, fontSize: 13, height: 1.4)),
                 const SizedBox(height: 14),
                 TextField(
@@ -118,12 +116,6 @@ class _WaitlistSheetState extends State<_WaitlistSheet> {
                   ],
                   onChanged: (v) => setState(() => _city = v),
                 ),
-                if (_picked?['cap'] != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Text('${_picked!['name']}: ${n.format(_picked!['members'])} of ${n.format(_picked!['cap'])} members',
-                        style: TextStyle(color: B.muted, fontSize: 12.5)),
-                  ),
                 if (_city == _elsewhere || _cities.isEmpty) ...[
                   const SizedBox(height: 10),
                   TextField(controller: _other, decoration: const InputDecoration(hintText: 'Which city?')),
