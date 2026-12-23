@@ -14,7 +14,7 @@ import 'services/invites_api.dart';
 import 'services/push.dart';
 import 'theme.dart';
 import 'widgets/castle.dart';
-import 'widgets/door_intro.dart';
+import 'widgets/opening.dart';
 import 'brand.dart';
 
 // Run with:
@@ -182,7 +182,7 @@ class _BasedAppState extends State<BasedApp> with WidgetsBindingObserver {
         const CastleBackdrop(),
         if (child != null) kIsWeb ? child : SafeArea(top: false, left: false, right: false, child: child),
       ]),
-      home: const DoorIntro(child: AuthGate()),
+      home: const Opening(child: AuthGate()),
     );
   }
 }

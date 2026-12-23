@@ -69,7 +69,7 @@
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "What is Based?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Based is a members-only social network for real people: a feed worth reading, groups to join, events, and the bars and spots worth going to. Dating is built in for anyone who wants it. It's 18+." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Based is a members-only social network for real people: a feed worth reading, groups to join, events, and places worth showing up for. Dating is built in for anyone who wants it. It's 18+." } },
         { "@type": "Question", "name": "Where is Based available?",
           "acceptedAnswer": { "@type": "Answer", "text": "Based is opening in Calgary first, with new cities opening as membership grows." } },
         { "@type": "Question", "name": "How do I get in?",
@@ -83,6 +83,7 @@
   ]
 }
 </script>
+<link rel="preload" as="image" href="/intro-b.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -176,10 +177,28 @@ footer .links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin
 footer a{color:var(--muted)}
 @media(max-width:900px){.herobody{grid-template-columns:1fr;gap:36px;padding:28px 0 56px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr;gap:28px}}
 @media(max-width:600px){.wrap{padding:0 16px}.grid,.steps{grid-template-columns:1fr}section{padding:52px 0}.card{padding:22px 18px}nav a:not(.open){display:none}.hero{padding:48px 0 0}}
+#opening{position:fixed;inset:0;z-index:50;background:#0A0A0B;cursor:pointer}#opening[hidden]{display:none}
+#opening canvas{position:absolute;inset:0;width:100%;height:100%}
+#opening p{position:absolute;left:50%;top:70%;margin:0;transform:translateX(-50%);width:min(90vw,640px);text-align:center;font-weight:800;font-size:clamp(26px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;color:#F6F3EE;opacity:0;text-wrap:balance}
 </style>
 <script src="/flags.js"></script>
 <script src="/visit.js" defer></script></head>
 <body>
+<div id="opening" aria-hidden="true" hidden><canvas></canvas><p>The door is not for everyone.</p></div>
+<script>
+// The opening plays once per visit: skipped if it played in the last half hour (here or in the app), if it's switched
+// off in the app's Appearance settings, for people who prefer less motion, and for links to a section of this page.
+(function () {
+  try {
+    var seen = +JSON.parse(localStorage.getItem('flutter.intro_seen_at') || '0');
+    if (Date.now() - seen < 30 * 60 * 1000 || localStorage.getItem('flutter.intro_enabled') === 'false') return;
+  } catch (e) {}
+  if (location.hash || !window.Path2D || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var o = document.getElementById('opening');
+  o.hidden = false;
+  window.introFallback = setTimeout(function () { o.hidden = true; }, 3000); // never leave the page covered if it can't load
+})();
+</script>
 <header><div class="wrap">
   <a class="logo" href="/"><img src="/icon-512.png" alt=""><span class="word">Based<span class="dot">.</span></span></a>
   <nav><a href="#inside">What's inside</a><a href="#faq">FAQ</a><a class="open" href="/app/">Sign in</a></nav>
@@ -265,7 +284,7 @@ footer a{color:var(--muted)}
 <section id="faq">
   <div class="wrap">
     <h2>Questions</h2>
-    <details><summary>What is Based?</summary><p>Based is a members-only social network for real people: a feed worth reading, groups to join, events, and the bars and spots worth going to. Dating is built in for anyone who wants it. It's 18+.</p></details>
+    <details><summary>What is Based?</summary><p>Based is a members-only social network for real people: a feed worth reading, groups to join, events, and places worth showing up for. Dating is built in for anyone who wants it. It's 18+.</p></details>
     <details><summary>Where is Based available?</summary><p>Based is opening in <a href="/calgary/">Calgary</a> first, with new cities opening as membership grows.</p></details>
     <details><summary>How do I get in?</summary><p>Just sign up in the app with your email. Each city has a member cap, so a city that's full will open more spots as membership grows.</p></details>
     <details><summary>Is Based free?</summary><p>Yes, Based is free to join and use. An optional Premium membership with extras is coming.</p></details>
@@ -301,5 +320,6 @@ if (window.VENUES_ENABLED) {
   if (pc) pc.textContent = "Check in at partner venues, see who's there, and even start a poll for a music playlist.";
 }
 </script>
+<script src="/intro.js"></script>
 </body>
 </html>

@@ -288,7 +288,7 @@ class YouScreen extends StatelessWidget {
             builder: (context, on, _) => SwitchListTile(
               value: on,
               title: const Text('Opening'),
-              subtitle: Text(on ? 'The door intro plays once each time you open the app.' : 'Off: straight to your feed when you open the app.'),
+              subtitle: Text(on ? 'The logo builds itself once per visit when you open Based.' : 'Off: straight to your feed when you open the app.'),
               onChanged: B.setIntroEnabled,
             ),
           ),

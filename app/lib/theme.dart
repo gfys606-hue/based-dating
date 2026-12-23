@@ -216,13 +216,26 @@ class B {
     } catch (_) {}
   }
 
-  // ---------- Opening (the door intro animation): on by default, off in You → Appearance ----------
+  // ---------- Opening (widgets/opening.dart): on by default, off in You → Appearance ----------
   static final introEnabled = ValueNotifier<bool>(true);
+
+  /// True when the opening already played in the last half hour, here or on the website's homepage
+  /// (on the web they share the browser's storage), so one visit only sees it once.
+  static bool introJustSeen = false;
 
   static Future<void> loadIntroSetting() async {
     try {
       final p = await SharedPreferences.getInstance();
       introEnabled.value = p.getBool('intro_enabled') ?? true;
+      final ago = DateTime.now().millisecondsSinceEpoch - (p.getInt('intro_seen_at') ?? 0);
+      introJustSeen = ago < const Duration(minutes: 30).inMilliseconds;
+    } catch (_) {}
+  }
+
+  static Future<void> markIntroSeen() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setInt('intro_seen_at', DateTime.now().millisecondsSinceEpoch);
     } catch (_) {}
   }
 
