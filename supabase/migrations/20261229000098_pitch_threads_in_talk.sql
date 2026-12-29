@@ -2,9 +2,14 @@
 -- "Chats" sub-tab -- easy to lose track of since every other conversation (matches, friends)
 -- shows up in one place, Talk. Add 'last_from_me' to get_my_pitch_threads() so the app can
 -- show these in the Talk inbox too, alongside everything else, the same way friend chats do.
--- Same body as 20261105000058_pitch_cards.sql, plus the one extra field.
+-- Same body as 20261105000058_pitch_cards.sql, plus the one extra field. The return type is
+-- changing, so the old signature has to be dropped first (create or replace can't do that);
+-- no grant/revoke here, since the original migration never restricted this function, so
+-- recreating it plain leaves permissions exactly as they were (default EXECUTE).
 
-create or replace function public.get_my_pitch_threads()
+drop function if exists public.get_my_pitch_threads();
+
+create function public.get_my_pitch_threads()
 returns table (thread_id uuid, pitch_id uuid, pitch_idea text, other_id uuid, other_name text, other_photo text,
                i_am_author boolean, last_message text, last_message_at timestamptz, last_from_me boolean)
 language plpgsql stable security definer set search_path = public as $$
@@ -24,3 +29,5 @@ begin
     and not ideas_blocked(me, o.id)
   order by coalesce(lm.created_at, t.created_at) desc;
 end $$;
+
+notify pgrst, 'reload schema';
