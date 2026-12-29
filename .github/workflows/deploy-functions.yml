@@ -40,6 +40,7 @@ jobs:
           supabase functions deploy call-token      --project-ref "$PROJECT_REF" --use-api --yes
           supabase functions deploy livekit-webhook --project-ref "$PROJECT_REF" --use-api --no-verify-jwt --yes
           supabase functions deploy push            --project-ref "$PROJECT_REF" --use-api --no-verify-jwt --yes
+          supabase functions deploy send-email      --project-ref "$PROJECT_REF" --use-api --no-verify-jwt --yes
           supabase functions deploy billing         --project-ref "$PROJECT_REF" --use-api --yes
           supabase functions deploy stripe-webhook  --project-ref "$PROJECT_REF" --use-api --no-verify-jwt --yes
           supabase functions deploy music-search    --project-ref "$PROJECT_REF" --use-api --yes
