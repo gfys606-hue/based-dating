@@ -7,6 +7,75 @@ import '../widgets/ui.dart';
 import 'chat_screen.dart';
 import 'friends_screen.dart' show FriendChatScreen;
 
+/// Sheet to start (or jump back into) a conversation with any friend — not just ones
+/// that already have a message. Opened from the "New message" button in Talk.
+Future<void> _showNewMessageSheet(BuildContext context, VoidCallback onOpened) async {
+  List<Map<String, dynamic>> friends;
+  try {
+    friends = await FriendsApi.friends();
+  } catch (_) {
+    friends = [];
+  }
+  if (!context.mounted) return;
+  var query = '';
+  await showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, set) {
+        final q = query.trim().toLowerCase();
+        final shown = q.isEmpty ? friends : friends.where((f) => (f['name'] as String).toLowerCase().contains(q)).toList();
+        return DraggableScrollableSheet(
+          initialChildSize: 0.75,
+          minChildSize: 0.4,
+          maxChildSize: 0.95,
+          expand: false,
+          builder: (ctx, scrollController) => SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('New message', style: B.heading(22)),
+                const SizedBox(height: 12),
+                TextField(
+                  autofocus: false,
+                  decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Find a friend'),
+                  onChanged: (v) => set(() => query = v),
+                ),
+                const SizedBox(height: 10),
+                Expanded(
+                  child: friends.isEmpty
+                      ? Center(
+                          child: Text('No friends yet. Add one from their profile first.',
+                              textAlign: TextAlign.center, style: TextStyle(color: B.muted)),
+                        )
+                      : ListView.separated(
+                          controller: scrollController,
+                          itemCount: shown.length,
+                          separatorBuilder: (_, __) => Divider(height: 1, color: B.fill),
+                          itemBuilder: (_, i) {
+                            final f = shown[i];
+                            return ListTile(
+                              leading: Avatar(path: f['photo'] as String?, size: 42),
+                              title: Text(f['name'] as String, style: const TextStyle(fontWeight: FontWeight.w700)),
+                              trailing: f['is_inner'] == true ? Icon(Icons.star, size: 15, color: B.goldInk) : null,
+                              onTap: () async {
+                                Navigator.pop(ctx);
+                                await Navigator.of(context).push(MaterialPageRoute(builder: (_) => FriendChatScreen(friend: f)));
+                                onOpened();
+                              },
+                            );
+                          },
+                        ),
+                ),
+              ]),
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}
+
 /// Talk: one inbox. Matches that still need a call sit on top as timer tiles, then every
 /// conversation — dating matches and friends both, newest message first. (Later: sellers and
 /// groups share this same inbox.)
@@ -94,7 +163,17 @@ class _TalkScreenState extends State<TalkScreen> {
           return ListView(
             padding: const EdgeInsets.fromLTRB(18, 18, 18, B.navClearance),
             children: [
-              Text('Talk', style: B.display(32)),
+              Row(children: [
+                Expanded(child: Text('Talk', style: B.display(32))),
+                IconButton(
+                  tooltip: 'New message',
+                  icon: const Icon(Icons.add_comment_outlined),
+                  onPressed: () => _showNewMessageSheet(context, () {
+                    _reload();
+                    widget.onChanged?.call();
+                  }),
+                ),
+              ]),
               const SizedBox(height: 14),
               if (snap.connectionState != ConnectionState.done)
                 const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator())),
@@ -118,7 +197,9 @@ class _TalkScreenState extends State<TalkScreen> {
                 Container(
                   padding: const EdgeInsets.all(30),
                   decoration: B.cardBox(),
-                  child: Text('No conversations yet. Like someone in Discover, or add a friend from their profile.',
+                  child: Text(
+                      'No conversations yet. Like someone in Discover, add a friend from their profile, '
+                      'or tap the message icon above to message a friend directly.',
                       textAlign: TextAlign.center, style: TextStyle(color: B.muted)),
                 ),
               if (convos.isNotEmpty)
