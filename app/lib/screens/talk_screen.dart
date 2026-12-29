@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../services/api.dart';
 import '../services/friends_api.dart';
+import '../services/pitches_api.dart';
 import '../theme.dart';
 import '../widgets/ui.dart';
 import 'chat_screen.dart';
 import 'friends_screen.dart' show FriendChatScreen;
+import 'pitches_screen.dart' show PitchChatScreen;
 
 /// Sheet to start (or jump back into) a conversation with any friend — not just ones
 /// that already have a message. Opened from the "New message" button in Talk.
@@ -105,6 +107,14 @@ class _Convo {
         lastFromMe = raw['last_from_me'] == true,
         at = DateTime.parse((raw['last_at'] ?? raw['since']) as String);
 
+  _Convo.pitch(this.raw)
+      : kind = 'pitch',
+        name = raw['other_name'] as String,
+        photo = raw['other_photo'] as String?,
+        lastMessage = raw['last_message'] as String?,
+        lastFromMe = raw['last_from_me'] == true,
+        at = DateTime.parse((raw['last_message_at'] ?? raw['created_at']) as String);
+
   final String kind;
   final Map<String, dynamic> raw;
   final String name;
@@ -117,7 +127,8 @@ class _Convo {
 class _TalkScreenState extends State<TalkScreen> {
   late Future<List<List<Map<String, dynamic>>>> _data = _fetch();
 
-  static Future<List<List<Map<String, dynamic>>>> _fetch() => Future.wait([Api.myMatches(), FriendsApi.friends()]);
+  static Future<List<List<Map<String, dynamic>>>> _fetch() =>
+      Future.wait([Api.myMatches(), FriendsApi.friends(), PitchesApi.threads()]);
 
   @override
   void initState() {
@@ -136,6 +147,9 @@ class _TalkScreenState extends State<TalkScreen> {
   Future<void> _open(_Convo c) async {
     if (c.kind == 'match') {
       await Navigator.of(context).push(MaterialPageRoute(builder: (_) => ChatScreen(match: c.raw)));
+    } else if (c.kind == 'pitch') {
+      await Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => PitchChatScreen(threadId: c.raw['thread_id'] as String, title: c.name)));
     } else {
       await Navigator.of(context).push(MaterialPageRoute(builder: (_) => FriendChatScreen(friend: c.raw)));
     }
@@ -154,11 +168,15 @@ class _TalkScreenState extends State<TalkScreen> {
           // Talk is an inbox of actual conversations, not the whole friends list (that's the
           // Friends screen) — only include a friend here once a message has gone either way.
           final friends = (snap.data?[1] ?? []).where((f) => f['last_message'] != null).toList();
+          // Same rule for pitch chats ("Let's talk" on a pitch) -- they used to live only inside
+          // Pitches, easy to lose track of; now any pitch chat with a message shows up here too.
+          final pitchThreads = (snap.data?[2] ?? []).where((t) => t['last_message'] != null).toList();
           final needCall = matches.where((m) => m['call_done'] != true).toList()
             ..sort((a, b) => hoursLeft(a).compareTo(hoursLeft(b)));
           final convos = <_Convo>[
             for (final m in matches) _Convo.match(m),
             for (final f in friends) _Convo.friend(f),
+            for (final t in pitchThreads) _Convo.pitch(t),
           ]..sort((a, b) => b.at.compareTo(a.at));
           return ListView(
             padding: const EdgeInsets.fromLTRB(18, 18, 18, B.navClearance),
@@ -270,7 +288,8 @@ class _Row extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
               decoration: BoxDecoration(color: B.fill, borderRadius: BorderRadius.circular(999)),
-              child: Text('Friend', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: B.ink2)),
+              child: Text(convo.kind == 'pitch' ? 'Pitch' : 'Friend',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: B.ink2)),
             ),
         ]),
       ),
