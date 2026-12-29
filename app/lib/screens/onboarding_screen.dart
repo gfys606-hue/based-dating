@@ -270,18 +270,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _nextButton(
           label: 'Share location',
           onPressed: () => _run(() async {
-            var perm = await Geolocator.checkPermission();
-            if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
-            if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
-              // The browser/OS won't ask again from here (often because it was denied once
-              // already) -- don't dead-end the step, offer the city-level fallback below.
+            try {
+              var perm = await Geolocator.checkPermission();
+              if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
+              if (perm != LocationPermission.whileInUse && perm != LocationPermission.always) {
+                // Covers denied/deniedForever, plus anything else the platform hands back
+                // (e.g. unableToDetermine on some web browsers) -- any non-granted result
+                // should offer the fallback, not just the two we originally special-cased.
+                setState(() => _locBlocked = true);
+                throw Exception(
+                    'Location is blocked. You can turn it on in your browser/phone settings, or continue below.');
+              }
+              final pos = await Geolocator.getCurrentPosition();
+              await Api.updateProfile({'lat': pos.latitude, 'lng': pos.longitude});
+              _next();
+            } catch (e) {
+              // Any other failure (timeout, platform exception, etc.) must still leave a way
+              // forward -- never leave this step with no visible next action.
               setState(() => _locBlocked = true);
-              throw Exception(
-                  'Location is blocked. You can turn it on in your browser/phone settings, or continue below.');
+              rethrow;
             }
-            final pos = await Geolocator.getCurrentPosition();
-            await Api.updateProfile({'lat': pos.latitude, 'lng': pos.longitude});
-            _next();
           }),
         ),
         if (_locBlocked) ...[
