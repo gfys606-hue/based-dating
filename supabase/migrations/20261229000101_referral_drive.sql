@@ -64,6 +64,7 @@ begin
     perform send_email(r.email, 'Invite friends to Based, get Premium for life', html);
     update profiles set referral_drive_sent_at = now() where id = r.id;
     n := n + 1;
+    perform pg_sleep(0.15); -- stay under Resend's 10 req/sec cap when sending to everyone at once
   end loop;
   return n;
 end $$;
