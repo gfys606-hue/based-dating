@@ -7,6 +7,9 @@
 //                           (the domain must be verified in Resend first -- until then, use
 //                           "Based <onboarding@resend.dev>", Resend's shared sandbox sender,
 //                           which works with no setup but looks less official to recipients)
+//          EMAIL_REPLY_TO = (optional) where replies should land, since EMAIL_FROM is typically
+//                           a send-only address with no real inbox behind it. Defaults to
+//                           dane@based-social.com (a real Purelymail inbox).
 //
 // Body: { "to": "...", "subject": "...", "html": "..." }
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -14,6 +17,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 const EMAIL_FROM = Deno.env.get("EMAIL_FROM") ?? "Based <onboarding@resend.dev>";
+const EMAIL_REPLY_TO = Deno.env.get("EMAIL_REPLY_TO") ?? "dane@based-social.com";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -34,7 +38,7 @@ Deno.serve(async (req) => {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_API_KEY}` },
-    body: JSON.stringify({ from: EMAIL_FROM, to: [to], subject, html }),
+    body: JSON.stringify({ from: EMAIL_FROM, to: [to], subject, html, reply_to: EMAIL_REPLY_TO }),
   });
   if (!res.ok) {
     const err = await res.text();
